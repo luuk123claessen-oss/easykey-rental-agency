@@ -49,6 +49,8 @@ def faq_html(items): return '<div class="faq">' + ''.join(f'<details><summary>{e
 
 def page(key, l, title, desc, body, ld=(), hero_dark=False, og='og-image.png', preload=''):
     t = P(l); other = 'nl' if l == 'en' else 'en'; u = url(key, l)
+    # Google cuts long titles and shows our name separately, so the topic comes first
+    if len(title) > 62: title = title.removesuffix(' | Property Direct')
     nav = [(url('rentp', l), t('Rent', 'Huren')), (url('buy', l), t('Buy', 'Kopen')), (url('sell', l), t('Sell', 'Verkopen')), (url('let', l), t('Let', 'Verhuren')),
            (url('cities', l), t('Cities', 'Steden')), (url('guides', l), t('Guides', 'Gidsen')), (url('about', l), t('About us', 'Over ons'))]
     cta = '#register' if key in ('home', 'rentp') else url('home', l) + '#register'
@@ -255,7 +257,7 @@ def home(l):
 <section class="sec prac"><div class="wrap"><h2>{t('Arranged quickly', 'Snel geregeld')}</h2>{plinks(l)}<a class="link" href="{url('links', l)}">{t('All practical information', 'Alle praktische informatie')}</a></div></section>
 
 <section class="sec soft" id="faq"><div class="wrap split-l"><div class="stick"><h2>{t('Good to know', 'Goed om te weten')}</h2><a class="link" href="{url('guides', l)}">{t('Read our guides', 'Lees onze gidsen')}</a></div>{faq_html(faq[:5])}</div></section>'''
-    page('home', l, t('Property Direct | Rental agency and property advisers in the Netherlands', 'Property Direct | Aanhuurmakelaar en vastgoedadvies in Nederland'),
+    page('home', l, t('Property Direct | Rental and property agency in the Netherlands', 'Property Direct | Aanhuurmakelaar en vastgoedadvies in Nederland'),
          t('We find your room, studio, apartment or house anywhere in the Netherlands, from Groningen to Maastricht. No cure, no pay. Also for buying and selling.', 'Wij vinden je kamer, studio, appartement of huis in heel Nederland, van Groningen tot Maastricht. No cure, no pay. Ook voor kopen en verkopen.'),
          body, [svc, faq_ld(faq[:5])], True, preload=f'<link rel="preload" as="image" type="image/webp" imagesrcset="{", ".join(f"/img/{HERO}-{w}x{round(w / 1.6)}.webp {w}w" for w in (480, 800, 1200, 1800, 2400))}" imagesizes="100vw" fetchpriority="high">' + chr(10))
 

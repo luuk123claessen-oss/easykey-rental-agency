@@ -2,16 +2,15 @@
 
 Photos and video are free to use commercially under the [Pexels License](https://www.pexels.com/license/) (no attribution required; we list it anyway). Files were downloaded in October 2026 and re-encoded for the web: resized, cropped, colour-graded and compressed. None of them show people's faces or brand logos, and none of them are homes we offer. They set a mood.
 
-## Hero: a city-to-home montage (`hero-3.webm`, `hero-3.mp4`, `hero-3-9x16.mp4`, `hero-3-poster*`, and `reel-9x16.mp4` with the words burnt in)
+## Hero: a city-to-home montage (`hero-4.webm`, `hero-4.mp4`, `hero-4-9x16.mp4`, `hero-4-poster*`)
 
-Ten cuts of 1.25 seconds in natural colour, each with a slow push-in. The story runs from the city waking up, through its streets, to the key in the door and the home behind it. The poster is the first frame.
+Eight cuts of 1.25 seconds in natural colour, each with a slow push-in. The story runs from the city waking up, through its streets, to the key in the door and the home behind it. The poster is the first frame.
 
 | Clip | Creator | Source |
 | --- | --- | --- |
 | Charming Canal and Street in Amsterdam (two cuts) | Jwan Joja | https://www.pexels.com/video/charming-canal-and-street-in-amsterdam-38413800/ |
 | Cyclists on Amsterdam Street Near Windmill | Bráulio jardim | https://www.pexels.com/video/cyclists-on-amsterdam-street-near-windmill-37083543/ |
-| A tram is traveling down a street with flowers | Ali Alcántara | https://www.pexels.com/video/a-tram-is-traveling-down-a-street-with-flowers-19329193/ |
-| Hyperlapse of Traffic on a Busy Intersection in Amsterdam | Mikhail Fesenko | https://www.pexels.com/video/hyperlapse-of-traffic-on-a-busy-intersection-in-amsterdam-12540108/ |
+| Hyperlapse of Traffic on a Busy Intersection in Amsterdam (still only) | Mikhail Fesenko | https://www.pexels.com/video/hyperlapse-of-traffic-on-a-busy-intersection-in-amsterdam-12540108/ |
 | A woman walking down a narrow street in amsterdam | Ali Alcántara | https://www.pexels.com/video/a-woman-walking-down-a-narrow-street-in-amsterdam-19329211/ |
 | A Person Sticking a Key in a Doorknob | RDNE Stock project | https://www.pexels.com/video/a-person-sticking-a-key-in-a-doorknob-8292925/ |
 | Person Holding Keys | SHVETS production | https://www.pexels.com/video/person-holding-keys-7986204/ |
@@ -45,9 +44,7 @@ The clip is stabilised (two-pass vidstab), slowed to about 0.65×, and looped wi
 ## Other
 
 - Netherlands map: provinces from [Natural Earth](https://www.naturalearthdata.com/) (public domain), simplified.
-- Handwriting font for signatures: Mrs Saint Delafield by Robert Leuschke, SIL Open Font License 1.1 (via Google Fonts, self-hosted).
-- Smooth scrolling: [Lenis](https://github.com/darkroomengineering/lenis), MIT licence (`js/vendor/`).
-- Text fonts: Inter Tight and JetBrains Mono, SIL Open Font License 1.1, self-hosted and subset.
+- Text fonts: Inter Tight, SIL Open Font License 1.1, self-hosted and subset.
 
 ## Replacing a file
 

@@ -62,7 +62,7 @@ CITIES = [
   tip=('Ask early whether you can register at the address. You need that for your BSN and municipal registration.', 'Vraag vroeg of je je op het adres mag inschrijven. Dat heb je nodig voor je BSN en de gemeente.'),
   who=('International and Dutch students at the RUG and Hanze, and young professionals who stay.', 'Internationale en Nederlandse studenten van de RUG en de Hanze, en young professionals die blijven.')),
  dict(slug='haarlem', en='Haarlem', nl='Haarlem', lat=52.38, lon=4.64, rent=1950, m2='27.42',
-  lead=('Close to Amsterdam, closer to the sea.', 'Dicht bij Amsterdam, dichter bij zee.'),
+  lead=('Historic, green and close to the sea.', 'Historisch, groen en vlak bij zee.'),
   about=('Many people choose Haarlem after searching in Amsterdam first. The price per square metre is clearly lower, while the median rent is almost the same: you get a larger home for a similar amount each month.',
          'Veel mensen kiezen voor Haarlem nadat ze eerst in Amsterdam hebben gezocht. De prijs per vierkante meter is duidelijk lager, terwijl de mediane huur bijna gelijk is: je krijgt een ruimere woning voor een vergelijkbaar bedrag per maand.'),
   areas=[('Centrum','Historic homes around the Grote Markt and the Spaarne.','Historische woningen rond de Grote Markt en het Spaarne.'),
@@ -83,8 +83,8 @@ CITIES = [
   who=('Students at Radboud and HAN, and people working in healthcare and research.', 'Studenten van Radboud en de HAN, en mensen in de zorg en het onderzoek.')),
  dict(slug='tilburg', en='Tilburg', nl='Tilburg', lat=51.56, lon=5.09, rent=1020, m2='27.53',
   lead=('Affordable, and easier to get into.', 'Betaalbaar en toegankelijk.'),
-  about=('Tilburg’s median rent is about half of Amsterdam’s. Renovated factory buildings around the Spoorzone brought new apartments to the heart of the city, while the neighbourhoods around it still have ordinary houses with a garden.',
-         'De mediane huur in Tilburg is ongeveer de helft van die in Amsterdam. Verbouwde fabrieksgebouwen rond de Spoorzone brachten nieuwe appartementen naar het hart van de stad. In de wijken eromheen vind je nog gewone huizen met een tuin.'),
+  about=('Tilburg is one of the more affordable cities on this list. Renovated factory buildings around the Spoorzone brought new apartments to the heart of the city, while the neighbourhoods around it still have ordinary houses with a garden.',
+         'Tilburg is een van de betaalbaardere steden in dit overzicht. Verbouwde fabrieksgebouwen rond de Spoorzone brachten nieuwe appartementen naar het hart van de stad. In de wijken eromheen vind je nog gewone huizen met een tuin.'),
   areas=[('Spoorzone','Apartments and lofts in the former railway workshops.','Appartementen en lofts in de voormalige spoorwerkplaats.'),
          ('Centrum','Studios and flats near the station and the Piushaven.','Studio’s en flats bij het station en de Piushaven.'),
          ('Het Zand','Closest to Tilburg University.','Het dichtst bij Tilburg University.'),
@@ -102,3 +102,7 @@ CITIES = [
   tip=('Living across the border in Belgium or Germany changes your tax and insurance. Ask before you sign.', 'Net over de grens wonen in België of Duitsland verandert je belasting en verzekering. Vraag dat na voordat je tekent.'),
   who=('International students at Maastricht University and staff of the hospital and European institutes.', 'Internationale studenten van Maastricht University, en medewerkers van het ziekenhuis en Europese instituten.')),
 ]
+# North to south, so no city is treated as the main one.
+CITIES.sort(key=lambda c: -c['lat'])
+# All 24 municipalities in the same index: (name en, name nl, median asking rent, average per m2).
+MARKET = [('Groningen', 'Groningen', 773, 31.37), ('Leeuwarden', 'Leeuwarden', 741, 19.82), ('Assen', 'Assen', 980, 16.81), ('Zwolle', 'Zwolle', 740, 24.73), ('Lelystad', 'Lelystad', 1695, 22.44), ('Almere', 'Almere', 1560, 24.62), ('Apeldoorn', 'Apeldoorn', 1016, 20.14), ('Enschede', 'Enschede', 680, 27.86), ('Arnhem', 'Arnhem', 980, 25.70), ('Nijmegen', 'Nijmegen', 1126, 27.39), ('Amersfoort', 'Amersfoort', 1450, 22.79), ('Utrecht', 'Utrecht', 1604, 28.52), ('Zaanstad', 'Zaanstad', 1405, 22.34), ('Haarlem', 'Haarlem', 1950, 27.42), ('Haarlemmermeer', 'Haarlemmermeer', 1850, 28.83), ('Amsterdam', 'Amsterdam', 1975, 36.16), ('The Hague', 'Den Haag', 1775, 28.18), ('Rotterdam', 'Rotterdam', 1648, 27.91), ('Middelburg', 'Middelburg', 933, 25.52), ('Breda', 'Breda', 1250, 24.99), ('Tilburg', 'Tilburg', 1020, 27.53), ("’s-Hertogenbosch", "’s-Hertogenbosch", 1450, 22.62), ('Eindhoven', 'Eindhoven', 1575, 24.69), ('Maastricht', 'Maastricht', 972, 28.47)]

@@ -6,7 +6,7 @@ var promo=document.documentElement.getAttribute('data-promo')!=='off';
 /* hero film: only when motion and data allow it */
 var v=$('#hero-video'),c=navigator.connection||{};
 if(v){if(matchMedia('(prefers-reduced-motion: reduce)').matches||c.saveData||/2g/.test(c.effectiveType||''))v.remove();else{
- v.muted=true;v.src=innerHeight>innerWidth?'/assets/media/hero-3-9x16.mp4':(v.canPlayType('video/webm; codecs="vp9"')?'/assets/media/hero-3.webm':'/assets/media/hero-3.mp4');
+ v.muted=true;v.src=innerHeight>innerWidth?'/assets/media/hero-4-9x16.mp4':(v.canPlayType('video/webm; codecs="vp9"')?'/assets/media/hero-4.webm':'/assets/media/hero-4.mp4');
  var b=$('.pause');v.addEventListener('playing',function(){v.classList.add('on');b.hidden=false},{once:true});
  b.addEventListener('click',function(){var p=v.paused;if(p)v.play();else v.pause();b.setAttribute('aria-pressed',String(!p));b.textContent=p?b.dataset.pause:b.dataset.play});
  var pr=v.play();if(pr&&pr.catch)pr.catch(function(){})}}

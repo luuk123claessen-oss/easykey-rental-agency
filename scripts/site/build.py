@@ -31,7 +31,7 @@ ORG = {"@type": ["RealEstateAgent", "Organization"], "@id": SITE + "/#organizati
        "url": SITE + "/", "logo": SITE + "/icon-512.png", "image": SITE + "/og-image.png",
        "identifier": {"@type": "PropertyValue", "propertyID": "KvK", "value": KVK},
        "areaServed": [{"@type": "Country", "name": "Netherlands"}] + [{"@type": "City", "name": c['en']} for c in CITIES],
-       "knowsLanguage": ["en", "nl"], "founder": [{"@type": "Person", "name": "Luuk Claessen"}, {"@type": "Person", "name": "Jalal Selmani"}]}
+       "knowsLanguage": ["en", "nl"]}
 def faq_ld(items): return {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in items]}
 def crumbs(l, trail): return {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": n, "item": SITE + u} for i, (n, u) in enumerate(trail)]}
 def faq_html(items): return '<div class="faq">' + ''.join(f'<details><summary>{e(q)}</summary><p>{e(a)}</p></details>' for q, a in items) + '</div>'
@@ -228,7 +228,7 @@ def home(l):
 
 <section class="sec" id="faq"><div class="wrap split-l"><div class="stick"><h2>{t('Good to know', 'Goed om te weten')}</h2><a class="link" href="{url('guides', l)}">{t('Read our moving guides', 'Lees onze verhuisgidsen')}</a></div>{faq_html(faq)}</div></section>
 
-<section class="founders"><div class="wrap"><blockquote><p>{t('We want to make the Dutch housing market a little fairer, by being open about what we do and treating people like people.', 'We willen de Nederlandse woningmarkt een stukje eerlijker maken, door open te zijn over wat we doen en mensen als mensen te behandelen.')}</p><footer>Luuk Claessen {t('and', 'en')} Jalal Selmani, {t('founders', 'oprichters')}</footer></blockquote></div></section>'''
+<section class="founders"><div class="wrap"><blockquote><p>{t('We want to make the Dutch housing market a little fairer, by being open about what we do and treating people like people.', 'We willen de Nederlandse woningmarkt een stukje eerlijker maken, door open te zijn over wat we doen en mensen als mensen te behandelen.')}</p><footer>Property Direct</footer></blockquote></div></section>'''
     page('home', l, t('Property Direct | Rental agency and property advisers in the Netherlands', 'Property Direct | Aanhuurmakelaar en vastgoedadvies in Nederland'),
          t('We find your rental home in Amsterdam, Rotterdam, Utrecht, Groningen and across the Netherlands. No cure, no pay. Also for buying, selling and advice.', 'Wij vinden je huurwoning in Amsterdam, Rotterdam, Utrecht, Groningen en de rest van Nederland. No cure, no pay. Ook voor kopen, verkopen en advies.'),
          body, [svc, faq_ld(faq)], True, preload='<link rel="preload" as="image" type="image/avif" imagesrcset="/assets/media/hero-3-poster-800.avif 800w, /assets/media/hero-3-poster.avif 1280w" imagesizes="100vw" fetchpriority="high">\n')

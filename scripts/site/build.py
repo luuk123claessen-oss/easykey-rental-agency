@@ -63,7 +63,7 @@ def page(key, l, title, desc, body, ld=(), hero_dark=False, og='og-image.png', p
 <link rel="alternate" hreflang="nl" href="{SITE}{url(key, 'nl')}">
 <link rel="alternate" hreflang="x-default" href="{SITE}{url(key, 'en')}">
 <meta name="theme-color" content="#0B2A20">
-<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+{'<meta name="google-site-verification" content="rMCgojih0Ou42fGrG7H8hJxqrRkQRYMzkLprGMRtSgo">' + chr(10) if key == 'home' else ''}<link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">

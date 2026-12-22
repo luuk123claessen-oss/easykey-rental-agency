@@ -5,7 +5,7 @@ import os, json, re, html, datetime
 from photos import PHOTOS
 from cities import CITIES
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.abspath(os.path.join(HERE, '..', '..'))
-SITE = 'https://propertydirect.nl'; V = '25'; UPDATED = '2026-12-22'; KVK = '42214689'
+SITE = 'https://propertydirect.nl'; V = '26'; UPDATED = '2026-12-22'; KVK = '42214689'
 PROV = open(os.path.join(HERE, 'provinces.svg.txt')).read()
 e = html.escape
 MARK = '<svg class="mark" viewBox="0 0 158 120" width="{w}" height="{h}" aria-hidden="true" focusable="false"><path class="mp" d="M16 108 V14 H48 A22 22 0 0 1 48 58 H16"/><path class="md" d="M86 108 V14 H96 A47 47 0 0 1 96 108 Z"/></svg>'
@@ -114,7 +114,7 @@ def page(key, l, title, desc, body, ld=(), hero_dark=False, og='og-image.png', p
 <div><h2>{t('Guides', 'Gidsen')}</h2><ul>{''.join(f'<li><a href="{url(k, l)}">{g[3][t.i]}</a></li>' for k, g in GUIDES.items())}</ul></div>
 <div><h2>{t('Company', 'Bedrijf')}</h2><ul><li><a href="{url('about', l)}">{t('About us', 'Over ons')}</a></li><li>Property Direct vof</li><li>KvK {KVK}</li><li><a href="{url('terms', l)}">{t('Terms and conditions', 'Algemene voorwaarden')}</a></li><li><a href="{url('mandate', l)}">{t('Mandate and cancellation', 'Opdracht en annuleren')}</a></li><li><a href="{url('privacy', l)}">Privacy</a></li><li><a href="/assets/media/CREDITS.md">{t('Photo credits', 'Fotocredits')}</a></li></ul></div>
 </div>
-<p class="copy">© 2026 Property Direct. {t('Photos are for atmosphere and do not show our clients, team or homes on offer.', 'De foto’s zijn sfeerbeelden en tonen geen klanten, medewerkers of aangeboden woningen.')}</p>
+<p class="copy">© 2026 Property Direct. {t('Photos are for atmosphere and do not show homes on offer.', 'De foto’s zijn sfeerbeelden en tonen geen aangeboden woningen.')}</p>
 </div>
 </footer>
 <script src="/js/config.js?v={V}" defer></script><script src="/js/home.js?v={V}" defer></script>
@@ -396,5 +396,5 @@ export default {
   }
 };
 ''')
-open(os.path.join(ROOT, 'assets/media/CREDITS.md'), 'w', encoding='utf-8').write('# Photo credits\n\nAll photos are free to use under the Pexels License (https://www.pexels.com/license/). They set a mood. The people are models or passers-by, not our clients or team, and none of the homes are on offer.\n\n' + ''.join(f'- {v[2]}. Photo: {v[1]}, https://www.pexels.com/photo/{v[0]}/\n' for v in PHOTOS.values()) + '\nMap: provinces from Natural Earth (public domain). Font: Inter Tight, SIL Open Font License 1.1.\n')
+open(os.path.join(ROOT, 'assets/media/CREDITS.md'), 'w', encoding='utf-8').write('# Photo credits\n\nAll photos are free to use under the Pexels License (https://www.pexels.com/license/). They set a mood. None of the homes are on offer.\n\n' + ''.join(f'- {v[2]}. Photo: {v[1]}, https://www.pexels.com/photo/{v[0]}/\n' for v in PHOTOS.values()) + '\nMap: provinces from Natural Earth (public domain). Font: Inter Tight, SIL Open Font License 1.1.\n')
 print('built', len(URLS) * 2, 'pages')

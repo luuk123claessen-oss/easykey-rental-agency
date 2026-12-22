@@ -16,6 +16,16 @@ jobs:
       - name: Check HTML
         run: python3 scripts/check-html.py
 
+      - name: Keep photos between deploys
+        uses: actions/cache@v4
+        with:
+          path: img
+          key: photos-${{ hashFiles('scripts/site/photos.py', 'scripts/site/build.py') }}
+          restore-keys: photos-
+
+      - name: Prepare photos
+        run: python3 scripts/fetch-photos.py
+
       - name: Minify CSS and JavaScript
         run: |
           npx --yes esbuild@0.25.9 css/style.css --minify --outfile=css/style.css --allow-overwrite

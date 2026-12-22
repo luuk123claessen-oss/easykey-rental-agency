@@ -1,16 +1,20 @@
 # Property Direct
 
-> Property agency in the Netherlands. Finds rental homes on behalf of tenants (no cure, no pay) and guides people who buy or sell. Works in English and Dutch, nationwide. KvK 42214689.
+> Property agency in the Netherlands. Finds rental homes on behalf of tenants (no cure, no pay) and helps people buy, sell or let. Works in English and Dutch, nationwide. KvK 42214689.
 
 ## Key facts
 - Rental search fee: 1.5 times the total monthly rent plus 21% VAT, payable when the tenant collects the keys. For mandates signed by 31 January 2027: 1 time the total monthly rent plus 21% VAT.
-- No registration fee. No home found means no fee. Landlords pay nothing.
-- Buying, selling and advice: personal proposal on request.
+- No registration fee. No home found means no fee. For each home it works for one side only; tenants never pay a fee for a home it lets on behalf of an owner.
+- Buying, selling and letting: personal proposal on request.
 - Works in the whole of the Netherlands, for rooms, studios, apartments and houses. Stands for good and honest prices.
 
 ## Pages
 - [Home](https://propertydirect.nl/) ([Nederlands](https://propertydirect.nl/nl/))
-- [Buying and selling](https://propertydirect.nl/buying-and-selling) ([Nederlands](https://propertydirect.nl/nl/kopen-en-verkopen))
+- [Finding a rental home](https://propertydirect.nl/renting) ([Nederlands](https://propertydirect.nl/nl/huurwoning-zoeken))
+- [Buying](https://propertydirect.nl/buying) ([Nederlands](https://propertydirect.nl/nl/kopen))
+- [Selling](https://propertydirect.nl/selling) ([Nederlands](https://propertydirect.nl/nl/verkopen))
+- [Letting, for landlords and managers](https://propertydirect.nl/landlords) ([Nederlands](https://propertydirect.nl/nl/verhuren))
+- [Practical information for tenants](https://propertydirect.nl/practical) ([Nederlands](https://propertydirect.nl/nl/praktisch))
 - [Renting per city](https://propertydirect.nl/rent/) ([Nederlands](https://propertydirect.nl/nl/huren/))
 - [Guides](https://propertydirect.nl/guides/) ([Nederlands](https://propertydirect.nl/nl/gidsen/))
 - [Your first week in your new home](https://propertydirect.nl/guides/first-week) ([Nederlands](https://propertydirect.nl/nl/gidsen/eerste-week))

@@ -1,14 +1,14 @@
 # Property Direct
 
-> Property agency in the Netherlands. Finds rental homes on behalf of tenants (no cure, no pay) and guides people who buy or sell. Works in English and Dutch, nationwide. KvK 42214689.
+> Property agency in the Netherlands. Finds rental homes on behalf of tenants (no cure, no pay) and helps people buy, sell or let. Works in English and Dutch, nationwide. KvK 42214689.
 
 ## Key facts
 - Rental search fee: 1.5 times the total monthly rent plus 21% VAT, payable when the tenant collects the keys. For mandates signed by 31 January 2027: 1 time the total monthly rent plus 21% VAT.
-- No registration fee. No home found means no fee. Landlords pay nothing.
-- Buying, selling and advice: personal proposal on request.
+- No registration fee. No home found means no fee. For each home it works for one side only; tenants never pay a fee for a home it lets on behalf of an owner.
+- Buying, selling and letting: personal proposal on request.
 - Works in the whole of the Netherlands, for rooms, studios, apartments and houses. Stands for good and honest prices.
 
-- Contact: the forms on https://propertydirect.nl/#register (renting) and https://propertydirect.nl/buying-and-selling (buying or selling).
+- Contact: the forms on https://propertydirect.nl/#register (renting), /buying, /selling and /landlords (letting).
 
 ## Which documents do you need to rent a home?
 Source: https://propertydirect.nl/guides/documents-for-renting
@@ -136,7 +136,7 @@ You can ask for the money back, usually up to five years after you paid. The Jur
 
 - You pay when you collect the keys. If we do not find your home, you pay nothing.
 
-- When we search for you, we work only for you. We accept no payment from the landlord.
+- When we search for you, we work only for you. We accept no payment from the landlord. If we let a home on behalf of an owner, you pay us nothing as a tenant.
 
 ### Sources
 - Rijksoverheid: agency fees for tenants (in Dutch)

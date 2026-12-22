@@ -2,6 +2,17 @@
 'use strict';
 var $=function(s,r){return (r||document).querySelector(s)},$$=function(s,r){return [].slice.call((r||document).querySelectorAll(s))};
 var nl=document.documentElement.lang==='nl',L=function(en,d){return nl?d:en};
+/* moving hero: sharp photos with a slow push-in, loaded after the page */
+var still=matchMedia('(prefers-reduced-motion: reduce)').matches,fm=$('#film');
+if(fm&&!still)addEventListener('load',function(){setTimeout(function(){var im=$$('img',fm),k=0,play=true,b=$('#film-b');
+ im.slice(1).forEach(function(x){x.srcset=x.dataset.srcset;x.src=x.dataset.src;x.loading='eager'});fm.classList.add('go');b.hidden=false;
+ setInterval(function(){if(!play||document.hidden)return;var j=(k+1)%im.length;if(!im[j].complete||!im[j].naturalWidth)return;im.forEach(function(x){x.classList.remove('prev')});im[k].classList.add('prev');im[k].classList.remove('on');im[j].classList.add('on');k=j},4200);
+ b.addEventListener('click',function(){play=!play;fm.classList.toggle('stop',!play);b.textContent=play?b.dataset.on:b.dataset.off})},600)});
+/* figures count up once */
+var fg=$('#figures');if(fg&&!still&&window.IntersectionObserver){var fo=new IntersectionObserver(function(es){if(!es[0].isIntersecting)return;fo.disconnect();$$('[data-n]',fg).forEach(function(x){var N=+x.dataset.n,tail=x.textContent.replace(/^[^0-9]*[0-9]+/,''),pre=(x.textContent.match(/^[^0-9]*/)||[''])[0],t0=performance.now();(function f(t){var q=Math.min(1,(t-t0)/1100),v=Math.round(N*(1-Math.pow(1-q,3)));x.textContent=pre+v+tail;if(q<1)requestAnimationFrame(f)})(t0)})},{threshold:.5});fo.observe(fg)}
+/* one button always within reach on small screens; away while a form or the hero is in view */
+var dk=$('#dock');if(dk){var W=(window.PD_CONFIG||{}).WHATSAPP;if(W){[dk,document.body].forEach(function(p,i){var a=document.createElement('a');a.href='https://wa.me/'+W;a.target='_blank';a.rel='noopener';a.className=i?'wa':'btn wa-b';a.textContent='WhatsApp';p.appendChild(a)})}
+ if(window.IntersectionObserver){var seen=new Set(),dob=new IntersectionObserver(function(es){es.forEach(function(x){x.isIntersecting?seen.add(x.target):seen.delete(x.target)});dk.classList.toggle('show',!seen.size)});$$('.hero,.shero,.form').forEach(function(x){dob.observe(x)})}else dk.classList.add('show')}
 /* mobile menu closes after a choice */
 var m=$('.mob');if(m){m.addEventListener('click',function(e){if(e.target.closest('a'))m.open=false});document.addEventListener('keydown',function(e){if(e.key==='Escape')m.open=false});document.addEventListener('click',function(e){if(!e.target.closest('.mob'))m.open=false})}
 /* city list and map light up together */
@@ -21,7 +32,7 @@ $$('.form').forEach(function(f){
  f.addEventListener('submit',function(e){e.preventDefault();if(n<N){if(check())show(n+1,true);return}if(busy||!check())return;
   var ok=f.elements.akkoord.checked;$('[data-consent]',f).textContent=ok?'':ERR.consent;if(!ok){f.elements.akkoord.focus();return}
   var C=window.PD_CONFIG||{},d={access_key:C.FORM_ACCESS_KEY,subject:f.dataset.subject,from_name:'Property Direct website',aanvraag:f.dataset.kind};
-  ['naam','email','telefoon','wens','op_zoek_naar','regio','budget','prijsklasse','huurperiode','gewenste_ingangsdatum','aantal_personen','profiel'].forEach(function(k){var el=f.elements[k];if(el)d[k]=(el.value||'').trim()});
+  ['naam','email','telefoon','wens','op_zoek_naar','regio','budget','prijsklasse','huurperiode','gewenste_ingangsdatum','aantal_woningen','bericht'].forEach(function(k){var el=f.elements[k];if(el)d[k]=(el.value||'').trim()});
   d.toestemming='Ja';d.taal=f.dataset.lang;
   function done(){[$('.prog',f),last,$('.acts',f)].concat(panes).forEach(function(x){x.hidden=true});var q=$('.done',f);q.hidden=false;q.focus({preventScroll:true});f.scrollIntoView({block:'center'})}
   if(f.elements.botcheck.checked){done();return}

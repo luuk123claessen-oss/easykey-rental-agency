@@ -26,6 +26,16 @@ jobs:
       - name: Prepare photos
         run: python3 scripts/fetch-photos.py
 
+      - name: Keep the film between deploys
+        uses: actions/cache@v4
+        with:
+          path: film
+          key: film-${{ hashFiles('scripts/make-film.py', 'scripts/site/photos.py') }}
+
+      - name: Cut the homepage film
+        run: python3 scripts/make-film.py
+        continue-on-error: true
+
       - name: Minify CSS and JavaScript
         run: |
           npx --yes esbuild@0.25.9 css/style.css --minify --outfile=css/style.css --allow-overwrite

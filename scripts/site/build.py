@@ -6,7 +6,7 @@ from photos import PHOTOS
 from services import SVC, WHEN, TYPE
 from cities import CITIES
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.abspath(os.path.join(HERE, '..', '..'))
-SITE = 'https://propertydirect.nl'; V = '28'; UPDATED = '2026-12-22'; KVK = '42214689'
+SITE = 'https://propertydirect.nl'; V = '29'; UPDATED = '2026-12-22'; KVK = '42214689'; TEL = '+31648446160'; TELN = '+31 6 48446160'; NR = {'years': '8+', 'value': ('€5M+', '€5 mln+'), 'partners': '30+'}
 PROV = open(os.path.join(HERE, 'provinces.svg.txt')).read()
 e = html.escape
 MARK = '<svg class="mark" viewBox="0 0 158 120" width="{w}" height="{h}" aria-hidden="true" focusable="false"><path class="mp" d="M16 108 V14 H48 A22 22 0 0 1 48 58 H16"/><path class="md" d="M86 108 V14 H96 A47 47 0 0 1 96 108 Z"/></svg>'
@@ -29,7 +29,7 @@ def url(k, l): return URLS[k][0 if l == 'en' else 1]
 
 def pic(k, l, ratio=1.5, sizes='100vw', lazy=True, cls='', alt=None, widths=(480, 800, 1200, 1800, 2400)):
     """Sharp photo at every size: /img/<id>-<w>x<h>.webp, resized at the source and cached by our own worker."""
-    i, by, en, nl = PHOTOS[k]; a = (en if l == 'en' else nl) if alt is None else alt
+    i, by, en, nl = PHOTOS[k][:4]; a = (en if l == 'en' else nl) if alt is None else alt
     src = lambda w: f'/img/{i}-{w}x{round(w / ratio)}.webp'
     return (f'<img{" class=" + chr(34) + cls + chr(34) if cls else ""} src="{src(800)}" srcset="{", ".join(f"{src(w)} {w}w" for w in widths)}" sizes="{sizes}" width="1200" height="{round(1200 / ratio)}" alt="{e(a)}"'
             + (' loading="lazy"' if lazy else ' fetchpriority="high"') + ' decoding="async">')
@@ -38,9 +38,10 @@ def photo_ld(k): return f'{SITE}/img/{PHOTOS[k][0]}-1200x675.webp'
 ORG = {"@type": ["RealEstateAgent", "Organization"], "@id": SITE + "/#organization", "name": "Property Direct", "alternateName": "PD Rental Agency",
        "url": SITE + "/", "logo": SITE + "/icon-512.png", "image": SITE + "/og-image.png",
        "identifier": {"@type": "PropertyValue", "propertyID": "KvK", "value": KVK},
+       "telephone": TEL, "contactPoint": {"@type": "ContactPoint", "telephone": TEL, "contactType": "customer service", "availableLanguage": ["en", "nl"], "areaServed": "NL"},
        "areaServed": [{"@type": "Country", "name": "Netherlands"}] + [{"@type": "City", "name": c['en']} for c in CITIES],
        "knowsLanguage": ["en", "nl"], "slogan": "Property, taken care of.",
-       "description": "Property agency in the Netherlands that searches for rental homes on behalf of tenants, and helps people buy, sell or let. Works nationwide, in English and Dutch.",
+       "description": "Property agency in the Netherlands that searches for rental homes on behalf of tenants, and helps people buy, sell or let. Over 8 years of experience, more than 30 partners, nationwide, in English and Dutch.",
        "knowsAbout": ["Renting in the Netherlands", "Dutch rental contracts", "Rental scams", "Student housing", "Expat housing", "Buying and selling a home in the Netherlands"]}
 def faq_ld(items): return {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in items]}
 def crumbs(l, trail): return {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": n, "item": SITE + u} for i, (n, u) in enumerate(trail)]}
@@ -113,7 +114,7 @@ def page(key, l, title, desc, body, ld=(), hero_dark=False, og='og-image.png', p
 <div><h2>{t('Services', 'Diensten')}</h2><ul><li><a href="{url('rentp', l)}">{t('Renting', 'Huren')}</a></li><li><a href="{url('buy', l)}">{t('Buying', 'Kopen')}</a></li><li><a href="{url('sell', l)}">{t('Selling', 'Verkopen')}</a></li><li><a href="{url('let', l)}">{t('Letting, for owners', 'Verhuren, voor eigenaren')}</a></li><li><a href="{url('students', l)}">{t('For students', 'Voor studenten')}</a></li><li><a href="{url('professionals', l)}">{t('For young professionals', 'Voor young professionals')}</a></li><li><a href="{url('expats', l)}">{t('For expats', 'Voor expats')}</a></li><li><a href="{url('links', l)}">{t('Practical links', 'Praktische links')}</a></li></ul></div>
 <div class="wide"><h2>{t('Cities', 'Steden')}</h2><ul class="two">{foot_c}</ul></div>
 <div><h2>{t('Guides', 'Gidsen')}</h2><ul>{''.join(f'<li><a href="{url(k, l)}">{g[3][t.i]}</a></li>' for k, g in GUIDES.items())}</ul></div>
-<div><h2>{t('Company', 'Bedrijf')}</h2><ul><li><a href="{url('about', l)}">{t('About us', 'Over ons')}</a></li><li>Property Direct vof</li><li>KvK {KVK}</li><li><a href="{url('terms', l)}">{t('Terms and conditions', 'Algemene voorwaarden')}</a></li><li><a href="{url('mandate', l)}">{t('Mandate and cancellation', 'Opdracht en annuleren')}</a></li><li><a href="{url('privacy', l)}">Privacy</a></li><li><a href="/assets/media/CREDITS.md">{t('Photo credits', 'Fotocredits')}</a></li></ul></div>
+<div><h2>{t('Company', 'Bedrijf')}</h2><ul><li><a href="{url('about', l)}">{t('About us', 'Over ons')}</a></li><li>Property Direct vof</li><li>KvK {KVK}</li><li><a href="tel:{TEL}">{TELN}</a></li><li><a href="{url('terms', l)}">{t('Terms and conditions', 'Algemene voorwaarden')}</a></li><li><a href="{url('mandate', l)}">{t('Mandate and cancellation', 'Opdracht en annuleren')}</a></li><li><a href="{url('privacy', l)}">Privacy</a></li><li><a href="/assets/media/CREDITS.md">{t('Photo credits', 'Fotocredits')}</a></li></ul></div>
 </div>
 <p class="copy">© 2026 Property Direct. {t('Photos are for atmosphere and do not show homes on offer.', 'De foto’s zijn sfeerbeelden en tonen geen aangeboden woningen.')}</p>
 </div>
@@ -164,6 +165,19 @@ def svc_form(k, l):
         t('Property Direct may use my details to contact me about this request. It costs nothing and commits me to nothing.', 'Property Direct mag mijn gegevens gebruiken om over deze aanvraag contact op te nemen. Het kost niets en verplicht me tot niets.'),
         t('Thank you. We have your request.', 'Bedankt. Je aanvraag is binnen.'), t('We will contact you within one working day.', 'We nemen binnen één werkdag contact met je op.'), F['subject'])
 
+def wa(l, txt=None):
+    t = P(l); m = t('Hi Jalal, I have a question about ', 'Hoi Jalal, ik heb een vraag over ')
+    from urllib.parse import quote
+    return f'<a class="btn wa-in" href="https://wa.me/{TEL[1:]}?text={quote(m)}" target="_blank" rel="noopener">{txt or "WhatsApp"}</a>'
+def person(l):
+    """The one person people can reach. First name only, no photo: rule from the owner."""
+    t = P(l)
+    return f'''<div class="person"><p class="p-n"><i aria-hidden="true">J</i><span><strong>Jalal</strong>{t('Your account manager', 'Jouw accountmanager')}</span></p><p>{t('Rather talk to someone straight away? Send Jalal a message or give him a call.', 'Liever direct iemand spreken? Stuur Jalal een bericht of bel hem.')}</p><div class="p-b">{wa(l)}<a class="btn ghost" href="tel:{TEL}">{t('Call', 'Bel')} {TELN}</a></div></div>'''
+def figures(l):
+    t = P(l)
+    f = [(8, '', '+', t('years of experience', 'jaar ervaring')), (5, '€', t('M+', ' mln+'), t('in rental contracts arranged', 'aan huurcontracten geregeld')), (30, '', '+', t('partners in our network', 'partners in ons netwerk')), (12, '', '', t('provinces, so all of the Netherlands', 'provincies, dus heel Nederland'))]
+    return f'''<section class="figs" id="figures" aria-label="{t('Property Direct in figures', 'Property Direct in cijfers')}"><div class="wrap"><dl>{''.join(f'<div><dt>{d}</dt><dd data-n="{n}">{a}{n}{b}</dd></div>' for n, a, b, d in f)}</dl></div></section>'''
+
 def nlmap(l, current=None):
     pins = ''
     side = {k: 'l' for k in ('haarlem', 'the-hague', 'rotterdam', 'breda', 'maastricht', 'leeuwarden', 'enschede')}
@@ -203,7 +217,6 @@ def parts(l):
            "offers": [{"@type": "Offer", "description": t('1.5 times the total monthly rent plus 21% VAT, payable only on success', '1,5 keer de totale maandhuur plus 21% btw, alleen bij succes')}, {"@type": "Offer", "description": t('New Year offer: 1 time the total monthly rent plus 21% VAT', 'Nieuwjaarsactie: 1 keer de totale maandhuur plus 21% btw'), "validThrough": "2027-01-31"}]}
     steps = STEPS(t)
     row = ''.join(f'<li><a href="{url("city-" + c["slug"], l)}" data-city="{c["slug"]}" data-lead="{e(c["lead"][t.i])}">{c[l]}</a></li>' for c in CITIES)
-    shots = ['laptop', 'sign', 'viewing', 'keys']
     vs = [(t('Finding homes', 'Woningen vinden'), t('Checking every site yourself, several times a day', 'Zelf alle sites bijhouden, meerdere keren per dag'), t('We follow the market for you, also through our own network', 'Wij houden het aanbod voor je bij, ook via ons eigen netwerk')),
           (t('Responding', 'Reageren'), t('One of many messages, often without a reply', 'Eén van de vele berichten, vaak zonder antwoord'), t('We call and introduce you with a complete profile', 'Wij bellen en stellen je voor met een compleet profiel')),
           (t('Viewing', 'Bezichtigen'), t('Taking time off, or not being able to come at all', 'Vrij nemen, of helemaal niet kunnen komen'), t('We plan the appointments, by video too', 'Wij plannen de afspraken, ook via video')),
@@ -214,32 +227,30 @@ def parts(l):
 
 def home(l):
     t, checks, faq, svc, steps, row, vs = parts(l); R = '#register'
-    film = [('hero', 1), ('living', 0), ('advice', 0), ('moving', 0), ('keys', 0)]
-    cats = [('rentp', 'living', t('Rent', 'Huren'), t('I am looking for a rental home', 'Ik zoek een huurwoning')), ('buy', 'interior', t('Buy', 'Kopen'), t('I want to buy a home', 'Ik wil een woning kopen')), ('sell', 'advice', t('Sell', 'Verkopen'), t('I want to sell my home', 'Ik wil mijn woning verkopen')), ('let', 'viewing', t('Let', 'Verhuren'), t('I want to let my property', 'Ik wil mijn woning verhuren'))]
-    figs = [(len(CITIES), '', t('cities, and active in the whole country', 'steden, en actief in heel Nederland')), (4, '', t('services: rent, buy, sell and let', 'diensten: huren, kopen, verkopen en verhuren')), (2, '', t('languages: English and Dutch', 'talen: Nederlands en Engels')), (1, '', t('contact person, from start to finish', 'contactpersoon, van begin tot eind'))]
-    shots = ['laptop', 'sign', 'viewing', 'keys']
-    marq = ''.join(f'<span>{c[l]}</span>' for c in CITIES)
+    cats = [('rentp', 'living', t('Rent', 'Huren'), t('I am looking for a rental home', 'Ik zoek een huurwoning')), ('buy', 'interior', t('Buy', 'Kopen'), t('I want to buy a home', 'Ik wil een woning kopen')), ('sell', 'keys2', t('Sell', 'Verkopen'), t('I want to sell my home', 'Ik wil mijn woning verkopen')), ('let', 'viewing', t('Let', 'Verhuren'), t('I want to let my property', 'Ik wil mijn woning verhuren'))]
+    shots = ['kitchen', 'sign', 'empty', 'keys']
+    words = t('rental home|new home|buyer|tenant', 'huurwoning|koopwoning|koper|huurder')
+    ring = lambda dup: ''.join(f'<a href="{url("city-" + c["slug"], l)}"{" tabindex=-1" if dup else ""}>{pic("c-" + c["slug"], l, 0.8, "(min-width:900px) 320px, 60vw", alt="", widths=(480, 800))}<span>{c[l]}</span></a>' for c in CITIES)
     body = f'''<section class="hero">
-<div class="hero-media film" id="film">{''.join(pic(k, l, 1.6, '100vw', lazy=False, cls='on') if first else pic(k, l, 1.6, '100vw', alt='').replace(' src=', ' data-src=').replace(' srcset=', ' data-srcset=') for k, first in film)}</div><div class="wrap hero-in"><h1>{t('Your next home,<br>taken care of.', 'Je nieuwe thuis,<br>goed geregeld.')}</h1>
-<div class="hero-b"><p>{t('Renting, buying, selling or letting, anywhere in the Netherlands. Personal, honest and in plain language.', 'Huren, kopen, verkopen of verhuren, in heel Nederland. Persoonlijk, eerlijk en in gewone taal.')}</p>
+<div class="hero-media" id="film" data-wide="/film/wide.mp4?v={V}" data-tall="/film/tall.mp4?v={V}">{pic('hero', l, 1.6, '100vw', lazy=False)}</div><div class="wrap hero-in"><h1>{t('We find your', 'Wij vinden je')} <span class="rot" data-words="{words}"><b class="on">{words.split('|')[0]}</b></span></h1>
+<div class="hero-b"><p>{t('Property Direct is your property agency for renting, buying, selling and letting, anywhere in the Netherlands.', 'Property Direct is jouw vastgoedkantoor voor huren, kopen, verkopen en verhuren, in heel Nederland.')}</p>
 <form class="finder" id="finder" action="{R}"><p class="sent">{t("I’m looking for", 'Ik zoek')} <label><span class="sr">{t('Type of home', 'Soort woning')}</span><select name="op_zoek_naar"><option value="">{t('a home', 'een woning')}</option><option value="Kamer">{t('a room', 'een kamer')}</option><option value="Studio">{t('a studio', 'een studio')}</option><option value="Appartement">{t('an apartment', 'een appartement')}</option><option value="Huis">{t('a house', 'een huis')}</option></select></label> in <label><span class="sr">{t('City', 'Stad')}</span><select name="regio"><option value="{t('Anywhere in the Netherlands', 'Heel Nederland')}">{t('any Dutch city', 'heel Nederland')}</option>{''.join(f'<option>{c[l]}</option>' for c in CITIES)}<option value="">{t('another place', 'een andere plaats')}</option></select></label>.</p>
 <button class="btn" type="submit">{t('Find my home', 'Vind mijn woning')}</button></form></div></div><button class="pause" type="button" id="film-b" hidden data-on="{t('Pause', 'Pauzeer')}" data-off="{t('Play', 'Speel af')}">{t('Pause', 'Pauzeer')}</button></section>
 
-<section class="cats"><h2 class="sr">{t('What can we do for you?', 'Waarmee kunnen we je helpen?')}</h2>{''.join(f'<a href="{url(k, l)}">{pic(ph, l, 0.8, "(min-width:900px) 25vw, 50vw")}<div><h3>{n}</h3><p>{d}</p></div></a>' for k, ph, n, d in cats)}</section>
+{figures(l)}
 
-<section class="sec figs" id="figures"><div class="wrap"><dl>{''.join(f'<div><dd data-n="{n}">{n}{x}</dd><dt>{d}</dt></div>' for n, x, d in figs)}</dl></div></section>
+<section class="cats"><h2 class="sr">{t('What can we do for you?', 'Waarmee kunnen we je helpen?')}</h2>{''.join(f'<a href="{url(k, l)}">{pic(ph, l, 0.8, "(min-width:900px) 40vw, 50vw")}<div><h3>{n}</h3><p>{d}</p></div></a>' for k, ph, n, d in cats)}</section>
 
-<section class="story" id="how"><div class="wrap story-g"><div class="frame" aria-hidden="true">{''.join(pic(k, l, 0.85, '(min-width:900px) 50vw, 1px', cls='on' if i == 0 else '', alt='') for i, k in enumerate(shots))}</div>
-<div class="story-t"><h2>{t('How we find your home', 'Zo vinden we je woning')}</h2><ol>{''.join(f'<li><div class="shot">{pic(shots[i], l, 1.5, "(min-width:900px) 1px, 100vw")}</div><h3>{h}</h3><p>{p}</p></li>' for i, (h, p, xs) in enumerate(steps))}</ol></div></div></section>
+<section class="sec how4" id="how"><div class="wrap"><h2>{t('In four steps to your keys', 'In vier stappen naar je sleutel')}</h2><ol>{''.join(f'<li><div class="im">{pic(shots[i], l, 0.8, "(min-width:900px) 24vw, 70vw")}</div><h3>{h}</h3><p>{p}</p></li>' for i, (h, p, xs) in enumerate(steps))}</ol></div></section>
 
 <section class="sec fee" id="fee"><div class="wrap"><h2>{t('Fair prices, clear agreements', 'Eerlijke prijzen, duidelijke afspraken')}</h2>
 <p class="giant"><span class="on-promo">{t('1 month’s rent', '1 maand huur')}</span><span class="off-promo">{t('1.5 months’ rent', '1,5 maand huur')}</span></p>
 <div class="fee-b"><p class="big">{t('Our fee for finding your rental home', 'Ons tarief voor het vinden van je huurwoning')}<span class="on-promo">{t(', instead of 1.5, for mandates signed by 31 January 2027', ', in plaats van 1,5, voor opdrachten getekend t/m 31 januari 2027')}</span>. {t('Plus 21% VAT. No home, no fee.', 'Plus 21% btw. Geen woning, geen kosten.')}</p><a class="link" href="{url('rentp', l)}#terms">{t('See exactly how it works', 'Bekijk precies hoe het werkt')}</a></div></div></section>
 
-<section class="sec cities" id="cities"><div class="wrap split-l"><div><h2>{t('From Groningen to Maastricht', 'Van Groningen tot Maastricht')}</h2><p class="big" id="city-lead" data-base="{t('We search in the whole country, for every type of home.', 'We zoeken in het hele land, voor elk type woning.')}">{t('We search in the whole country, for every type of home.', 'We zoeken in het hele land, voor elk type woning.')}</p><ul class="cnames">{row}</ul><a class="link" href="{url('cities', l)}">{t('All cities', 'Alle steden')}</a></div>{nlmap(l)}</div></section>
-<div class="marq" aria-hidden="true"><div>{marq}</div><div>{marq}</div></div>
+<section class="ring-s" id="cities"><div class="wrap ring-h"><h2>{t('From Groningen to Maastricht', 'Van Groningen tot Maastricht')}</h2><a class="link" href="{url('cities', l)}">{t('All cities', 'Alle steden')}</a></div>
+<div class="ring"><div>{ring(0)}</div><div aria-hidden="true">{ring(1)}</div></div></section>
 
-<section class="sec reg" id="register"><div class="wrap split-l"><div class="stick"><h2>{t('Tell us about your next home', 'Vertel ons over je volgende woning')}</h2><p class="big">{t('Two short steps, free and without obligation. You hear from us within one working day.', 'Twee korte stappen, gratis en vrijblijvend. Je hoort binnen één werkdag van ons.')}</p></div>{rent_form(l)}</div></section>
+<section class="sec reg" id="register"><div class="wrap split-l"><div class="stick"><h2>{t('Tell us about your next home', 'Vertel ons over je volgende woning')}</h2><p class="big">{t('Two short steps, free and without obligation. You hear from us within one working day.', 'Twee korte stappen, gratis en vrijblijvend. Je hoort binnen één werkdag van ons.')}</p>{person(l)}</div>{rent_form(l)}</div></section>
 
 <section class="sec prac"><div class="wrap"><h2>{t('Arranged quickly', 'Snel geregeld')}</h2>{plinks(l)}<a class="link" href="{url('links', l)}">{t('All practical information', 'Alle praktische informatie')}</a></div></section>
 
@@ -256,7 +267,7 @@ def rentp(l):
 <section class="sec fee" id="terms"><div class="wrap"><h2>{t('What you can count on', 'Waar je op kunt rekenen')}</h2><dl class="terms"><div><dt>{t('Nothing upfront', 'Niets vooraf')}</dt><dd>{t('Registering is free. You pay when you collect the keys.', 'Inschrijven is gratis. Je betaalt als je de sleutels ophaalt.')}</dd></div><div><dt>{t('No home, no fee', 'Geen woning, geen kosten')}</dt><dd>{t('If we do not find your home, you pay nothing.', 'Vinden we geen woning, dan betaal je niets.')}</dd></div><div><dt>{t('Only on your side', 'Alleen aan jouw kant')}</dt><dd>{t('The landlord pays us nothing, so we work for you alone.', 'De verhuurder betaalt ons niets, dus we werken alleen voor jou.')}</dd></div><div><dt>{t('Time to think', 'Tijd om na te denken')}</dt><dd>{t('You have a 14-day right of withdrawal, and can stop at any time before you sign a lease.', 'Je hebt 14 dagen bedenktijd en kunt altijd stoppen voordat je een huurcontract tekent.')}</dd></div></dl></div></section>
 <section class="sec shield soft" id="shield"><div class="wrap split-l"><div class="stick"><h2>{t('We check it before you sign', 'Wij controleren voordat jij tekent')}</h2><p class="big">{t('Rental scams are real, and a lease is a long document in a language that may not be yours. These are the five things we always look at.', 'Huurfraude bestaat echt, en een huurcontract is lang. Naar deze vijf dingen kijken we altijd.')}</p><a class="link" href="{url('rental-scams', l)}">{t('How to spot a rental scam', 'Zo herken je huurfraude')}</a></div>
 <div class="checks">{''.join(f'<div><h3>{h}</h3><p>{p} <a href="{u}" target="_blank" rel="noopener">{t("Source", "Bron")}: {n}</a></p></div>' for h, p, u, n in checks)}</div></div></section>
-<section class="sec reg" id="register"><div class="wrap split-l"><div class="stick"><h2>{t('Tell us about your next home', 'Vertel ons over je volgende woning')}</h2><p class="big">{t('Two short steps, free and without obligation. You hear from us within one working day.', 'Twee korte stappen, gratis en vrijblijvend. Je hoort binnen één werkdag van ons.')}</p></div>{rent_form(l)}</div></section>
+<section class="sec reg" id="register"><div class="wrap split-l"><div class="stick"><h2>{t('Tell us about your next home', 'Vertel ons over je volgende woning')}</h2><p class="big">{t('Two short steps, free and without obligation. You hear from us within one working day.', 'Twee korte stappen, gratis en vrijblijvend. Je hoort binnen één werkdag van ons.')}</p>{person(l)}</div>{rent_form(l)}</div></section>
 <section class="sec whos"><div class="wrap"><h2>{t('For every new start', 'Voor elke nieuwe start')}</h2><div class="cards3">{''.join(f'<a href="{url(k, l)}">{pic(k, l, 1.25, "(min-width:900px) 32vw, 100vw")}<h3>{A["name"][t.i]}</h3><p>{A["card"][t.i]}</p><span>{t("Read more", "Lees meer")}</span></a>' for k, A in AUD.items())}</div></div></section>
 <section class="sec soft" id="faq"><div class="wrap split-l"><div class="stick"><h2>{t('Good to know', 'Goed om te weten')}</h2></div>{faq_html(faq)}</div></section>'''
     page('rentp', l, t('Rental agent for tenants in the Netherlands | Property Direct', 'Aanhuurmakelaar: huurwoning laten zoeken | Property Direct'), t('Let us find your rental home. We search nationwide, plan viewings and check the lease. You only pay when you have the keys.', 'Laat je huurwoning zoeken. Wij zoeken in heel Nederland, plannen bezichtigingen en controleren het contract. Je betaalt pas bij de sleutels.'),
@@ -286,7 +297,7 @@ def service(k, l):
     t = P(l); i = t.i; A = SVC[k]; faq = [(q[i], a[i]) for q, a in A['faq']]
     body = sub_hero(A['h'][i], A['p'][i], A['photo'], l, ('#request', A['cta'][i])) + f'''
 <section class="sec"><div class="wrap"><h2>{t('What we do for you', 'Wat we voor je doen')}</h2><div class="areas">{''.join(f'<div><h3>{h[i]}</h3><p>{p[i]}</p></div>' for h, p in A['points'])}</div></div></section>
-<section class="sec reg" id="request"><div class="wrap split-l"><div class="stick"><h2>{A['cta'][i]}</h2><p class="big">{t('Two short steps. We contact you within one working day, and the first conversation is free.', 'Twee korte stappen. We nemen binnen één werkdag contact op en het eerste gesprek is gratis.')}</p></div>{svc_form(k, l)}</div></section>
+<section class="sec reg" id="request"><div class="wrap split-l"><div class="stick"><h2>{A['cta'][i]}</h2><p class="big">{t('Two short steps. We contact you within one working day, and the first conversation is free.', 'Twee korte stappen. We nemen binnen één werkdag contact op en het eerste gesprek is gratis.')}</p>{person(l)}</div>{svc_form(k, l)}</div></section>
 <section class="sec"><div class="wrap split-l"><div class="stick"><h2>{t('Good to know', 'Goed om te weten')}</h2></div>{faq_html(faq)}</div></section>'''
     page(k, l, A['title'][i], A['desc'][i], body, [{"@type": "Service", "name": A['h'][i], "serviceType": A['name'][i], "provider": {"@id": SITE + "/#organization"}, "areaServed": {"@type": "Country", "name": "Netherlands"}}, faq_ld(faq), crumbs(l, [('Property Direct', url('home', l)), (A['name'][i], url(k, l))])])
 
@@ -377,6 +388,8 @@ def about(l):
           (t('We keep it private', 'Wij houden het privé'), t('Your documents, your address and your story stay with us. That is also why you will not find client names on this website.', 'Je documenten, je adres en je verhaal blijven bij ons. Daarom vind je op deze website ook geen namen van klanten.'))]
     body = sub_hero(t('A property agency that sits next to you', 'Een vastgoedkantoor dat naast je zit'), t('Property Direct helps people rent, buy, sell and let homes throughout the Netherlands. Personal, honest and in plain language, in English and Dutch.', 'Property Direct helpt mensen bij het huren, kopen, verkopen en verhuren van woningen in heel Nederland. Persoonlijk, eerlijk en in gewone taal, in het Nederlands en Engels.'), 'talk', l) + f'''
 <section class="sec state"><div class="wrap"><p>{t('We want to make the Dutch housing market a little fairer, by being open about what we do and treating people like people.', 'We willen de Nederlandse woningmarkt een stukje eerlijker maken, door open te zijn over wat we doen en mensen als mensen te behandelen.')}</p></div></section>
+{figures(l)}
+<section class="sec"><div class="wrap split-l"><div class="stick"><h2>{t('Who you talk to', 'Wie je spreekt')}</h2></div>{person(l)}</div></section>
 <section class="sec soft"><div class="wrap"><h2>{t('What we stand for', 'Waar we voor staan')}</h2><div class="areas">{''.join(f'<div><h3>{h}</h3><p>{p}</p></div>' for h, p in pr)}</div></div></section>
 <section class="sec"><div class="wrap split-l"><div class="stick"><h2>{t('The facts', 'De feiten')}</h2></div><dl class="facts"><div><dt>{t('What we do', 'Wat we doen')}</dt><dd>{t('Search for rental homes for tenants, and help people buy, sell or let', 'Huurwoningen zoeken voor huurders, en mensen helpen kopen, verkopen of verhuren')}</dd></div><div><dt>{t('Where', 'Waar')}</dt><dd>{t('The whole of the Netherlands', 'Heel Nederland')}</dd></div><div><dt>{t('Languages', 'Talen')}</dt><dd>{t('English and Dutch', 'Nederlands en Engels')}</dd></div><div><dt>{t('Response', 'Reactie')}</dt><dd>{t('Within one working day', 'Binnen één werkdag')}</dd></div><div><dt>{t('Company', 'Bedrijf')}</dt><dd>Property Direct vof, KvK {KVK}</dd></div></dl></div></section>
 <section class="sec cities cta"><div class="wrap"><h2>{t('Shall we get to know each other?', 'Zullen we kennismaken?')}</h2><p class="big">{t('Tell us what you are looking for. It costs nothing and commits you to nothing.', 'Vertel ons wat je zoekt. Het kost niets en verplicht je tot niets.')}</p><a class="btn inv" href="{url('home', l)}#register">{t('Find my home', 'Vind mijn woning')}</a></div></section>'''
@@ -395,7 +408,7 @@ for k, (en, nl) in URLS.items():
     for u in (en, nl): sm += f'<url><loc>{SITE}{u}</loc><lastmod>{UPDATED}</lastmod><xhtml:link rel="alternate" hreflang="en" href="{SITE}{en}"/><xhtml:link rel="alternate" hreflang="nl" href="{SITE}{nl}"/></url>\n'
 open(os.path.join(ROOT, 'sitemap.xml'), 'w').write(sm + '</urlset>\n')
 LAB = {'home': 'Home', 'rentp': 'Finding a rental home', 'buy': 'Buying', 'sell': 'Selling', 'let': 'Letting, for landlords and managers', 'links': 'Practical information for tenants', 'cities': 'Renting per city', 'guides': 'Guides', 'about': 'About us', 'students': 'For students', 'professionals': 'For young professionals', 'expats': 'For expats', 'terms': 'Terms and conditions', 'privacy': 'Privacy policy', 'mandate': 'Mandate and cancellation'}
-lt = '# Property Direct\n\n> Property agency in the Netherlands. Finds rental homes on behalf of tenants (no cure, no pay) and helps people buy, sell or let. Works in English and Dutch, nationwide. KvK ' + KVK + '.\n\n## Key facts\n- Rental search fee: 1.5 times the total monthly rent plus 21% VAT, payable when the tenant collects the keys. For mandates signed by 31 January 2027: 1 time the total monthly rent plus 21% VAT.\n- No registration fee. No home found means no fee. For each home it works for one side only; tenants never pay a fee for a home it lets on behalf of an owner.\n- Buying, selling and letting: personal proposal on request.\n- Works in the whole of the Netherlands, for rooms, studios, apartments and houses. Stands for good and honest prices.\n\n## Pages\n'
+lt = '# Property Direct\n\n> Property agency in the Netherlands. Finds rental homes on behalf of tenants (no cure, no pay) and helps people buy, sell or let. Works in English and Dutch, nationwide. KvK ' + KVK + '.\n\n## Key facts\n- Rental search fee: 1.5 times the total monthly rent plus 21% VAT, payable when the tenant collects the keys. For mandates signed by 31 January 2027: 1 time the total monthly rent plus 21% VAT.\n- No registration fee. No home found means no fee. For each home it works for one side only; tenants never pay a fee for a home it lets on behalf of an owner.\n- Buying, selling and letting: personal proposal on request.\n- Works in the whole of the Netherlands, for rooms, studios, apartments and houses. Stands for good and honest prices.\n- More than 8 years of experience, over 5 million euros in rental contracts arranged, more than 30 partners.\n- Direct contact: Jalal, account manager, phone and WhatsApp ' + TELN + '.\n\n## Pages\n'
 for k, (en, nl) in URLS.items(): lt += f'- [{LAB.get(k) or (next(c["en"] for c in CITIES if "city-" + c["slug"] == k) + ": renting" if k.startswith("city-") else GUIDES[k][0][0])}]({SITE}{en}) ([Nederlands]({SITE}{nl}))\n'
 open(os.path.join(ROOT, 'llms.txt'), 'w', encoding='utf-8').write(lt)
 def plain(x): return re.sub(r'\n{3,}', '\n\n', html.unescape(re.sub(r'<[^>]+>', '', re.sub(r'<li>', '- ', re.sub(r'<h2>(.*?)</h2>', r'\n### \1\n', re.sub(r'</(p|li|ul|ol)>', '\n', x)))))).strip()
@@ -403,7 +416,7 @@ full = lt.split('## Pages')[0] + '- Contact: the forms on https://propertydirect
 for k, g in GUIDES.items(): full += f'## {g[0][0]}\nSource: {SITE}{url(k, "en")}\n\nIn short: {g[4][0]}\n\n{plain(doc(k, "en"))}\n\n'
 for c in CITIES: full += f'## Renting in {c["en"]}\nSource: {SITE}{url("city-" + c["slug"], "en")}\n\n{c["lead"][0]} {c["about"][0]}\n\n' + ''.join(f'- {a[0]}: {a[1]}\n' for a in c['areas']) + f'\nWho looks for a home here: {c["who"][0]}\nTip: {c["tip"][0]}\n\n'
 open(os.path.join(ROOT, 'llms-full.txt'), 'w', encoding='utf-8').write(full)
-ids = ', '.join(str(v[0]) for v in PHOTOS.values())
+ids = ', '.join(str(v[0]) for v in PHOTOS.values() if len(v) == 4)
 open(os.path.join(ROOT, 'worker.js'), 'w').write('''// Generated by scripts/site/build.py. Serves our chosen stock photos from our own domain, resized and cached.
 const IDS = new Set([''' + ids + ''']);
 export default {
@@ -425,5 +438,11 @@ export default {
   }
 };
 ''')
-open(os.path.join(ROOT, 'assets/media/CREDITS.md'), 'w', encoding='utf-8').write('# Photo credits\n\nAll photos are free to use under the Pexels License (https://www.pexels.com/license/). They set a mood. None of the homes are on offer.\n\n' + ''.join(f'- {v[2]}. Photo: {v[1]}, https://www.pexels.com/photo/{v[0]}/\n' for v in PHOTOS.values()) + '\nMap: provinces from Natural Earth (public domain). Font: Inter Tight, SIL Open Font License 1.1.\n')
+from photos import FILM
+from urllib.parse import quote as _q
+_cm = lambda f: 'https://commons.wikimedia.org/wiki/File:' + _q(f.replace(' ', '_'))
+cr = '# Photo and film credits\n\nThey set a mood. None of the homes are on offer.\n\n## Wikimedia Commons (cropped and resized)\n\n' + ''.join(f'- {v[2]}. Photo: {v[1]}, {v[4]["lic"]}, {_cm(v[4]["file"])}\n' for v in PHOTOS.values() if len(v) > 4)
+cr += '\n## Homepage film (shortened, sped up, cropped)\n\n' + ''.join(f'- {by}, {lic}, {src}\n' for by, lic, src in dict.fromkeys((x['by'], x['lic'], _cm(x['file']) if x['kind'] == 'commons' else 'https://mixkit.co/free-stock-video/interior-view-of-a-spacious-modern-kitchen-43033/') for x in FILM if x['kind'] != 'photo'))
+cr += '\nLicence texts: https://creativecommons.org/licenses/by-sa/4.0/ , https://creativecommons.org/licenses/by-sa/3.0/ , https://creativecommons.org/licenses/by/3.0/\n\n## Pexels (free to use, https://www.pexels.com/license/)\n\n' + ''.join(f'- {v[2]}. Photo: {v[1]}, https://www.pexels.com/photo/{v[0]}/\n' for v in PHOTOS.values() if len(v) == 4)
+open(os.path.join(ROOT, 'assets/media/CREDITS.md'), 'w', encoding='utf-8').write(cr + '\nMap: provinces from Natural Earth (public domain). Font: Inter Tight, SIL Open Font License 1.1.\n')
 print('built', len(URLS) * 2, 'pages')

@@ -1,6 +1,25 @@
-# Photo credits
+# Photo and film credits
 
-All photos are free to use under the Pexels License (https://www.pexels.com/license/). They set a mood. None of the homes are on offer.
+They set a mood. None of the homes are on offer.
+
+## Wikimedia Commons (cropped and resized)
+
+- The river Maas and the old town of Maastricht. Photo: Waltie, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Sint-Servaasbrug_Maastricht_Maas.jpg
+- Historic boats and houses along the harbour of ’s-Hertogenbosch. Photo: Zairon, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:%27s-Hertogenbosch_Binnendieze_01.jpg
+- The Spanjaardsgat, the old water gate of Breda. Photo: Velvet, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Breda_Spanjaardsgat_spinola.jpg
+- The skyline of Tilburg on a clear day. Photo: Gijs Franken, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Skyline_of_Tilburg.jpg
+- The towers of Enschede above the rooftops. Photo: Kleuske, CC BY-SA 3.0, https://commons.wikimedia.org/wiki/File:Enschede%2C_binnenstad.jpg
+
+## Homepage film (shortened, sped up, cropped)
+
+- OutofSight, CC BY 3.0, https://commons.wikimedia.org/wiki/File:Drone_video_Nijmegen.webm
+- FreKoMovie, CC BY 3.0, https://commons.wikimedia.org/wiki/File:216._Hindeloopen_05-09-2016.webm
+- Medemblik Praat, CC BY 3.0, https://commons.wikimedia.org/wiki/File:Medemblik_van_boven.webm
+- Mixkit, Mixkit Stock Video Free License, https://mixkit.co/free-stock-video/interior-view-of-a-spacious-modern-kitchen-43033/
+
+Licence texts: https://creativecommons.org/licenses/by-sa/4.0/ , https://creativecommons.org/licenses/by-sa/3.0/ , https://creativecommons.org/licenses/by/3.0/
+
+## Pexels (free to use, https://www.pexels.com/license/)
 
 - Dutch houses reflected in a canal on a clear day. Photo: Jan van der Wolf, https://www.pexels.com/photo/30667826/
 - A bright living room with a sofa, high windows and a wooden floor. Photo: Lisa Anna, https://www.pexels.com/photo/19866404/
@@ -10,7 +29,6 @@ All photos are free to use under the Pexels License (https://www.pexels.com/lice
 - A light meeting room with a long wooden table. Photo: Anna Tarazevich, https://www.pexels.com/photo/4985341/
 - The front of Dutch town houses behind an old tree. Photo: Merve, https://www.pexels.com/photo/20140692/
 - A sunny kitchen with a dining table and large windows. Photo: Max Vakhtbovycn, https://www.pexels.com/photo/7533919/
-- A laptop and a cup of coffee on a light table. Photo: Yan Krukau, https://www.pexels.com/photo/5793947/
 - A contract with a pen on a dark table. Photo: Karola G, https://www.pexels.com/photo/4968571/
 - A key in the lock of a front door. Photo: Pixabay, https://www.pexels.com/photo/279810/
 - Four green front doors in a Dutch brick facade. Photo: Jan van der Wolf, https://www.pexels.com/photo/16945272/
@@ -36,6 +54,5 @@ All photos are free to use under the Pexels License (https://www.pexels.com/lice
 - Arnhem Centraal station at sunset. Photo: Bart Ros, https://www.pexels.com/photo/11702819/
 - The Waal bridge in Nijmegen. Photo: Samer Daboul, https://www.pexels.com/photo/18616115/
 - The glass Blob building in Eindhoven. Photo: Jan van der Wolf, https://www.pexels.com/photo/38725813/
-- The Sint Servaas bridge in Maastricht. Photo: Martijn Stoof, https://www.pexels.com/photo/40016958/
 
 Map: provinces from Natural Earth (public domain). Font: Inter Tight, SIL Open Font License 1.1.

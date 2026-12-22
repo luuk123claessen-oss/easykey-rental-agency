@@ -2,24 +2,25 @@
 'use strict';
 var $=function(s,r){return (r||document).querySelector(s)},$$=function(s,r){return [].slice.call((r||document).querySelectorAll(s))};
 var nl=document.documentElement.lang==='nl',L=function(en,d){return nl?d:en};
-/* moving hero: sharp photos with a slow push-in, loaded after the page */
-var still=matchMedia('(prefers-reduced-motion: reduce)').matches,fm=$('#film');
-if(fm&&!still)addEventListener('load',function(){setTimeout(function(){var im=$$('img',fm),k=0,play=true,b=$('#film-b');
- im.slice(1).forEach(function(x){x.srcset=x.dataset.srcset;x.src=x.dataset.src;x.loading='eager'});fm.classList.add('go');b.hidden=false;
- setInterval(function(){if(!play||document.hidden)return;var j=(k+1)%im.length;if(!im[j].complete||!im[j].naturalWidth)return;im.forEach(function(x){x.classList.remove('prev')});im[k].classList.add('prev');im[k].classList.remove('on');im[j].classList.add('on');k=j},4200);
- b.addEventListener('click',function(){play=!play;fm.classList.toggle('stop',!play);b.textContent=play?b.dataset.on:b.dataset.off})},600)});
+/* homepage film and the changing word: start after the page has loaded, one button stops both */
+var still=matchMedia('(prefers-reduced-motion: reduce)').matches,fm=$('#film'),rt=$('.rot');
+if(fm&&!still)addEventListener('load',function(){var play=true,b=$('#film-b'),v=null,ws=rt.dataset.words.split('|'),k=0;
+ ws.slice(1).forEach(function(w){var e=document.createElement('b');e.textContent=w;e.setAttribute('aria-hidden','true');rt.appendChild(e)});var bs=$$('b',rt);
+ setInterval(function(){if(!play||document.hidden)return;var o=bs[k];k=(k+1)%bs.length;bs.forEach(function(e){e.classList.remove('off')});o.classList.remove('on');o.classList.add('off');bs[k].classList.add('on')},2300);
+ if(!(navigator.connection&&navigator.connection.saveData)){v=document.createElement('video');v.muted=true;v.loop=true;v.playsInline=true;v.setAttribute('muted','');v.setAttribute('playsinline','');v.setAttribute('aria-hidden','true');v.tabIndex=-1;v.src=innerWidth<innerHeight?fm.dataset.tall:fm.dataset.wide;
+  v.addEventListener('playing',function(){v.classList.add('on')});v.addEventListener('error',function(){v.remove();v=null});fm.appendChild(v);var pr=v.play();if(pr)pr.catch(function(){});
+  if(window.IntersectionObserver)new IntersectionObserver(function(e){if(!v)return;if(e[0].isIntersecting&&play){var q=v.play();if(q)q.catch(function(){})}else v.pause()}).observe(fm)}
+ b.hidden=false;b.addEventListener('click',function(){play=!play;if(v){if(play)v.play();else v.pause()}b.textContent=play?b.dataset.on:b.dataset.off})});
 /* figures count up once */
 var fg=$('#figures');if(fg&&!still&&window.IntersectionObserver){var fo=new IntersectionObserver(function(es){if(!es[0].isIntersecting)return;fo.disconnect();$$('[data-n]',fg).forEach(function(x){var N=+x.dataset.n,tail=x.textContent.replace(/^[^0-9]*[0-9]+/,''),pre=(x.textContent.match(/^[^0-9]*/)||[''])[0],t0=performance.now();(function f(t){var q=Math.min(1,(t-t0)/1100),v=Math.round(N*(1-Math.pow(1-q,3)));x.textContent=pre+v+tail;if(q<1)requestAnimationFrame(f)})(t0)})},{threshold:.5});fo.observe(fg)}
 /* one button always within reach on small screens; away while a form or the hero is in view */
-var dk=$('#dock');if(dk){var W=(window.PD_CONFIG||{}).WHATSAPP;if(W){[dk,document.body].forEach(function(p,i){var a=document.createElement('a');a.href='https://wa.me/'+W;a.target='_blank';a.rel='noopener';a.className=i?'wa':'btn wa-b';a.textContent='WhatsApp';p.appendChild(a)})}
+var dk=$('#dock');if(dk){var W=(window.PD_CONFIG||{}).WHATSAPP;if(W){[dk,document.body].forEach(function(p,i){var a=document.createElement('a');a.href='https://wa.me/'+W;a.target='_blank';a.rel='noopener';a.className=i?'wa':'btn wa-b';a.textContent=i?L('WhatsApp Jalal','App Jalal'):'WhatsApp';p.appendChild(a)})}
  if(window.IntersectionObserver){var seen=new Set(),dob=new IntersectionObserver(function(es){es.forEach(function(x){x.isIntersecting?seen.add(x.target):seen.delete(x.target)});dk.classList.toggle('show',!seen.size)});$$('.hero,.shero,.form').forEach(function(x){dob.observe(x)})}else dk.classList.add('show')}
 /* mobile menu closes after a choice */
 var m=$('.mob');if(m){m.addEventListener('click',function(e){if(e.target.closest('a'))m.open=false});document.addEventListener('keydown',function(e){if(e.key==='Escape')m.open=false});document.addEventListener('click',function(e){if(!e.target.closest('.mob'))m.open=false})}
 /* city list and map light up together */
 $$('[data-city]').forEach(function(a){['mouseenter','focus','mouseleave','blur'].forEach(function(t){a.addEventListener(t,function(){var on=t==='mouseenter'||t==='focus';$$('[data-city="'+a.dataset.city+'"]').forEach(function(x){x.classList.toggle('hot',on)})})})});
 var cl=$('#city-lead');if(cl)$$('[data-lead]').forEach(function(a){['mouseenter','focus'].forEach(function(t){a.addEventListener(t,function(){cl.textContent=a.dataset.lead})});['mouseleave','blur'].forEach(function(t){a.addEventListener(t,function(){cl.textContent=cl.dataset.base})})});
-/* story: the picture follows the step in view */
-var fr=$$('.frame img');if(fr.length&&window.IntersectionObserver){var so=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){var i=$$('.story-t ol>li').indexOf(x.target);fr.forEach(function(f,k){f.classList.toggle('on',k===i)})}})},{rootMargin:'-45% 0px -45% 0px'});$$('.story-t ol>li').forEach(function(x){so.observe(x)})}
 /* forms */
 var ERR={email:L('Check your email address.','Controleer je e-mailadres.'),radio:L('Choose an option.','Kies een optie.'),regio:L('Tell us which city or region.','Vul een stad of regio in.'),budget:L('Tell us your budget, a rough figure is fine.','Vul je budget in, ongeveer is genoeg.'),naam:L('Enter your name.','Vul je naam in.'),consent:L('Tick the box so we may contact you.','Vink het vakje aan, dan mogen we contact opnemen.'),send:L('Your request was not sent. Check your connection and try again.','Je aanvraag is niet verstuurd. Controleer je verbinding en probeer het opnieuw.')};
 $$('.form').forEach(function(f){

@@ -6,7 +6,7 @@ from photos import PHOTOS
 from services import SVC, WHEN, TYPE
 from cities import CITIES
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.abspath(os.path.join(HERE, '..', '..'))
-SITE = 'https://propertydirect.nl'; V = '27'; UPDATED = '2026-12-22'; KVK = '42214689'
+SITE = 'https://propertydirect.nl'; V = '28'; UPDATED = '2026-12-22'; KVK = '42214689'
 PROV = open(os.path.join(HERE, 'provinces.svg.txt')).read()
 e = html.escape
 MARK = '<svg class="mark" viewBox="0 0 158 120" width="{w}" height="{h}" aria-hidden="true" focusable="false"><path class="mp" d="M16 108 V14 H48 A22 22 0 0 1 48 58 H16"/><path class="md" d="M86 108 V14 H96 A47 47 0 0 1 96 108 Z"/></svg>'
@@ -223,7 +223,7 @@ def home(l):
 <div class="hero-media film" id="film">{''.join(pic(k, l, 1.6, '100vw', lazy=False, cls='on') if first else pic(k, l, 1.6, '100vw', alt='').replace(' src=', ' data-src=').replace(' srcset=', ' data-srcset=') for k, first in film)}</div><div class="wrap hero-in"><h1>{t('Your next home,<br>taken care of.', 'Je nieuwe thuis,<br>goed geregeld.')}</h1>
 <div class="hero-b"><p>{t('Renting, buying, selling or letting, anywhere in the Netherlands. Personal, honest and in plain language.', 'Huren, kopen, verkopen of verhuren, in heel Nederland. Persoonlijk, eerlijk en in gewone taal.')}</p>
 <form class="finder" id="finder" action="{R}"><p class="sent">{t("I’m looking for", 'Ik zoek')} <label><span class="sr">{t('Type of home', 'Soort woning')}</span><select name="op_zoek_naar"><option value="">{t('a home', 'een woning')}</option><option value="Kamer">{t('a room', 'een kamer')}</option><option value="Studio">{t('a studio', 'een studio')}</option><option value="Appartement">{t('an apartment', 'een appartement')}</option><option value="Huis">{t('a house', 'een huis')}</option></select></label> in <label><span class="sr">{t('City', 'Stad')}</span><select name="regio"><option value="{t('Anywhere in the Netherlands', 'Heel Nederland')}">{t('any Dutch city', 'heel Nederland')}</option>{''.join(f'<option>{c[l]}</option>' for c in CITIES)}<option value="">{t('another place', 'een andere plaats')}</option></select></label>.</p>
-<button class="btn" type="submit">{t('Find my home', 'Vind mijn woning')}</button></form></div></div><button class="pause" type="button" id="film-b" hidden data-on="{t('Pause film', 'Pauzeer film')}" data-off="{t('Play film', 'Speel film af')}">{t('Pause film', 'Pauzeer film')}</button></section>
+<button class="btn" type="submit">{t('Find my home', 'Vind mijn woning')}</button></form></div></div><button class="pause" type="button" id="film-b" hidden data-on="{t('Pause', 'Pauzeer')}" data-off="{t('Play', 'Speel af')}">{t('Pause', 'Pauzeer')}</button></section>
 
 <section class="cats"><h2 class="sr">{t('What can we do for you?', 'Waarmee kunnen we je helpen?')}</h2>{''.join(f'<a href="{url(k, l)}">{pic(ph, l, 0.8, "(min-width:900px) 25vw, 50vw")}<div><h3>{n}</h3><p>{d}</p></div></a>' for k, ph, n, d in cats)}</section>
 

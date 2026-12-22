@@ -2,7 +2,6 @@
 'use strict';
 var $=function(s,r){return (r||document).querySelector(s)},$$=function(s,r){return [].slice.call((r||document).querySelectorAll(s))};
 var nl=document.documentElement.lang==='nl',L=function(en,d){return nl?d:en};
-var promo=document.documentElement.getAttribute('data-promo')!=='off';
 /* hero film: only when motion and data allow it */
 var v=$('#hero-video'),c=navigator.connection||{};
 if(v){if(matchMedia('(prefers-reduced-motion: reduce)').matches||c.saveData||/2g/.test(c.effectiveType||''))v.remove();else{
@@ -12,19 +11,16 @@ if(v){if(matchMedia('(prefers-reduced-motion: reduce)').matches||c.saveData||/2g
  var pr=v.play();if(pr&&pr.catch)pr.catch(function(){})}}
 /* mobile menu closes after a choice */
 var m=$('.mob');if(m){m.addEventListener('click',function(e){if(e.target.closest('a'))m.open=false});document.addEventListener('keydown',function(e){if(e.key==='Escape')m.open=false});document.addEventListener('click',function(e){if(!e.target.closest('.mob'))m.open=false})}
-/* fee */
-var eur=function(n){var w=Math.abs(n-Math.round(n))<.005?0:2;return '€ '+n.toLocaleString(nl?'nl-NL':'en-GB',{minimumFractionDigits:w,maximumFractionDigits:w})};
-var calc=$('#calc');if(calc){var r=$('#rent'),o=function(k){return $('[data-o='+k+']',calc)},run=function(){var x=+r.value,f=promo?x:x*1.5;$('.rentv',calc).textContent=eur(x);r.setAttribute('aria-valuetext',eur(x));o('usual').textContent=eur(x*1.5);o('fee').textContent=eur(f);o('vat').textContent=eur(f*.21);o('total').textContent=eur(f*1.21)};r.addEventListener('input',run);run()}
 /* city list and map light up together */
 $$('[data-city]').forEach(function(a){['mouseenter','focus','mouseleave','blur'].forEach(function(t){a.addEventListener(t,function(){var on=t==='mouseenter'||t==='focus';$$('[data-city="'+a.dataset.city+'"]').forEach(function(x){x.classList.toggle('hot',on)})})})});
 /* forms */
-var ERR={email:L('Check your email address.','Controleer je e-mailadres.'),radio:L('Choose an option.','Kies een optie.'),regio:L('Tell us which city or region.','Vul een stad of regio in.'),naam:L('Enter your name.','Vul je naam in.'),consent:L('Tick the box so we may contact you.','Vink het vakje aan, dan mogen we contact opnemen.'),send:L('Your request was not sent. Check your connection and try again.','Je aanvraag is niet verstuurd. Controleer je verbinding en probeer het opnieuw.')};
+var ERR={email:L('Check your email address.','Controleer je e-mailadres.'),radio:L('Choose an option.','Kies een optie.'),regio:L('Tell us which city or region.','Vul een stad of regio in.'),budget:L('Tell us your budget, a rough figure is fine.','Vul je budget in, ongeveer is genoeg.'),naam:L('Enter your name.','Vul je naam in.'),consent:L('Tick the box so we may contact you.','Vink het vakje aan, dan mogen we contact opnemen.'),send:L('Your request was not sent. Check your connection and try again.','Je aanvraag is niet verstuurd. Controleer je verbinding en probeer het opnieuw.')};
 $$('.form').forEach(function(f){
  var panes=$$('.pane',f),n=1,N=panes.length,next=$('[data-next]',f),prev=$('[data-prev]',f),send=$('[data-send]',f),last=$('.last',f),busy=false;
  function show(i,focus){n=i;panes.forEach(function(p,k){p.hidden=k!==i-1});$$('.prog i',f).forEach(function(b,k){b.classList.toggle('on',k<i)});$('.prog',f).setAttribute('aria-valuenow',i);prev.hidden=i===1;next.hidden=i===N;send.hidden=i!==N;last.hidden=i!==N;if(focus){$('h3',panes[i-1]).focus({preventScroll:true});var y=f.getBoundingClientRect().top;if(y<90)scrollTo({top:scrollY+y-110})}}
  function valid(box){var i=$('input',box),name=box.dataset.field,msg='';if(i.type==='radio'){if(!$('input:checked',box))msg=ERR.radio}else if(i.required&&!i.value.trim())msg=ERR[name]||ERR.radio;else if(i.type==='email'&&!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(i.value.trim()))msg=ERR.email;$('.msg',box).textContent=msg;box.classList.toggle('bad',!!msg);i.setAttribute('aria-invalid',String(!!msg));return !msg}
  function check(){var bad=$$('[data-field]',panes[n-1]).filter(function(b){return !valid(b)});if(bad.length)$('input',bad[0]).focus();return !bad.length}
- f.addEventListener('change',function(e){var b=e.target.closest('[data-field]');if(b&&b.classList.contains('bad'))valid(b)});
+ ['input','change'].forEach(function(ev){f.addEventListener(ev,function(e){var b=e.target.closest('[data-field]');if(b&&b.classList.contains('bad'))valid(b)})});
  next.addEventListener('click',function(){if(check())show(n+1,true)});prev.addEventListener('click',function(){show(n-1,true)});
  f.addEventListener('submit',function(e){e.preventDefault();if(n<N){if(check())show(n+1,true);return}if(busy||!check())return;
   var ok=f.elements.akkoord.checked;$('[data-consent]',f).textContent=ok?'':ERR.consent;if(!ok){f.elements.akkoord.focus();return}
@@ -39,6 +35,6 @@ $$('.form').forEach(function(f){
  show(1);
 });
 var rf=$('.form[data-kind=huren]');function pick(name,val){if(!rf||!val)return;var r=$$('input[name="'+name+'"]',rf);r.forEach(function(i){if(i.type==='radio')i.checked=i.value===val;else i.value=val})}
-var fi=$('#finder');if(fi)fi.addEventListener('submit',function(e){e.preventDefault();['op_zoek_naar','regio','budget'].forEach(function(k){pick(k,fi.elements[k].value)});if(!fi.elements.regio.value)$('#f-regio').value='';$('#register').scrollIntoView();$('.pane h3',rf).focus({preventScroll:true})});
+var fi=$('#finder');if(fi)fi.addEventListener('submit',function(e){e.preventDefault();['op_zoek_naar','regio'].forEach(function(k){pick(k,fi.elements[k].value)});if(!fi.elements.regio.value)$('#f-regio').value='';$('#register').scrollIntoView();$('.pane h3',rf).focus({preventScroll:true})});
 try{var q=new URLSearchParams(location.search);pick('regio',q.get('city')||q.get('stad'))}catch(e){}
 })();

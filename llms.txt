@@ -6,17 +6,16 @@
 - Rental search fee: 1.5 times the total monthly rent plus 21% VAT, payable when the tenant collects the keys. For mandates signed by 31 January 2027: 1 time the total monthly rent plus 21% VAT.
 - No registration fee. No home found means no fee. Landlords pay nothing.
 - Buying, selling and advice: personal proposal on request.
-- Works in the whole of the Netherlands, for rooms, studios, apartments and houses at every budget.
+- Works in the whole of the Netherlands, for rooms, studios, apartments and houses. Stands for good and honest prices.
 
 ## Pages
 - [Home](https://propertydirect.nl/) ([Nederlands](https://propertydirect.nl/nl/))
 - [Buying and selling](https://propertydirect.nl/buying-and-selling) ([Nederlands](https://propertydirect.nl/nl/kopen-en-verkopen))
-- [Rent prices per city](https://propertydirect.nl/rent/) ([Nederlands](https://propertydirect.nl/nl/huren/))
+- [Renting per city](https://propertydirect.nl/rent/) ([Nederlands](https://propertydirect.nl/nl/huren/))
 - [Guides](https://propertydirect.nl/guides/) ([Nederlands](https://propertydirect.nl/nl/gidsen/))
 - [Your first week in your new home](https://propertydirect.nl/guides/first-week) ([Nederlands](https://propertydirect.nl/nl/gidsen/eerste-week))
 - [How to read a Dutch rental contract](https://propertydirect.nl/guides/rental-contract) ([Nederlands](https://propertydirect.nl/nl/gidsen/huurcontract))
 - [How to spot a rental scam](https://propertydirect.nl/guides/rental-scams) ([Nederlands](https://propertydirect.nl/nl/gidsen/huurfraude))
-- [What your budget rents in 24 Dutch cities](https://propertydirect.nl/guides/rent-by-budget) ([Nederlands](https://propertydirect.nl/nl/gidsen/huren-met-jouw-budget))
 - [What does a rental agent cost, and when do you pay?](https://propertydirect.nl/guides/rental-agent-fees) ([Nederlands](https://propertydirect.nl/nl/gidsen/kosten-aanhuurmakelaar))
 - [For students](https://propertydirect.nl/students) ([Nederlands](https://propertydirect.nl/nl/studenten))
 - [For young professionals](https://propertydirect.nl/young-professionals) ([Nederlands](https://propertydirect.nl/nl/young-professionals))

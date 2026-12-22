@@ -101,5 +101,7 @@ CITIES = [
   tip=('Living across the border in Belgium or Germany changes your tax and insurance. Ask before you sign.', 'Net over de grens wonen in België of Duitsland verandert je belasting en verzekering. Vraag dat na voordat je tekent.'),
   who=('International students at Maastricht University and staff of the hospital and European institutes.', 'Internationale studenten van Maastricht University, en medewerkers van het ziekenhuis en Europese instituten.')),
 ]
+from cities_more import MORE
+CITIES += MORE
 # North to south, so no city is treated as the main one.
 CITIES.sort(key=lambda c: -c['lat'])

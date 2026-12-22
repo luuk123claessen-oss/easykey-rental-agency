@@ -4,3 +4,4 @@ wrangler.toml
 .github
 scripts
 docs
+worker.js

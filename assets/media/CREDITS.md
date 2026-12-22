@@ -1,51 +1,42 @@
-# Credits
+# Photo credits
 
-Photos and video are free to use commercially under the [Pexels License](https://www.pexels.com/license/) (no attribution required; we list it anyway). Files were downloaded in October 2026 and re-encoded for the web: resized, cropped, colour-graded and compressed. None of them show people's faces or brand logos, and none of them are homes we offer. They set a mood.
+All photos are free to use under the Pexels License (https://www.pexels.com/license/). They set a mood. The people are models or passers-by, not our clients or team, and none of the homes are on offer.
 
-## Hero: a city-to-home montage (`hero-4.webm`, `hero-4.mp4`, `hero-4-9x16.mp4`, `hero-4-poster*`)
+- Dutch houses reflected in a canal on a clear day. Photo: Jan van der Wolf, https://www.pexels.com/photo/30667826/
+- A bright living room with a sofa, high windows and a wooden floor. Photo: Lisa Anna, https://www.pexels.com/photo/19866404/
+- A modern living room with a dining table and large windows. Photo: Alex Tyson, https://www.pexels.com/photo/19955705/
+- An agent showing a kitchen during a viewing. Photo: Ivan S, https://www.pexels.com/photo/8962571/
+- Two people viewing an empty apartment with an agent. Photo: Gustavo Fring, https://www.pexels.com/photo/7489099/
+- A conversation around a table about a home. Photo: Alena Darmel, https://www.pexels.com/photo/7642116/
+- Two people talking to an adviser at a desk. Photo: Pavel Danilyuk, https://www.pexels.com/photo/8112152/
+- A couple laughing between moving boxes in their new home. Photo: Ketut Subiyanto, https://www.pexels.com/photo/4245903/
+- A woman typing on a laptop in a bright room. Photo: Olly, https://www.pexels.com/photo/806835/
+- A person reading and signing a document. Photo: Karola G, https://www.pexels.com/photo/7681321/
+- A hand holding the keys of a new home. Photo: Jakub Zerdzicki, https://www.pexels.com/photo/31651009/
+- A close-up of a hand holding house keys. Photo: Jakub Zerdzicki, https://www.pexels.com/photo/27522902/
+- Three students studying together on the grass. Photo: Keira Burton, https://www.pexels.com/photo/6146978/
+- A young man working on a laptop with a coffee. Photo: Mikhail Nilov, https://www.pexels.com/photo/6931343/
+- A young man unpacking his suitcases in a living room. Photo: Vlada Karpovich, https://www.pexels.com/photo/7365324/
+- A young man packing a suitcase. Photo: Vlada Karpovich, https://www.pexels.com/photo/7365329/
+- An adviser explaining something to two clients. Photo: RDNE Stock project, https://www.pexels.com/photo/8292854/
+- Hands signing a contract with a pen. Photo: Cytonn Photography, https://www.pexels.com/photo/955392/
+- A person filling in papers at a wooden table. Photo: cottonbro studio, https://www.pexels.com/photo/6814526/
+- An empty room with moving boxes and high windows. Photo: cottonbro studio, https://www.pexels.com/photo/4554240/
+- A woman carrying a moving box into a room. Photo: Ketut Subiyanto, https://www.pexels.com/photo/4245978/
+- The Martinitoren above the rooftops of Groningen. Photo: Jaap Urban, https://www.pexels.com/photo/5839337/
+- An old street in the centre of Leeuwarden. Photo: Bryan Dijkhuizen, https://www.pexels.com/photo/20206620/
+- The railway station of Zwolle. Photo: Bart Ros, https://www.pexels.com/photo/11155970/
+- Boats and houses along the water in Haarlem. Photo: Oliver S, https://www.pexels.com/photo/26125352/
+- A drawbridge over the water in Leiden. Photo: Jan van der Wolf, https://www.pexels.com/photo/30711743/
+- A row of canal houses in Amsterdam. Photo: Maryia Babuchenka, https://www.pexels.com/photo/29080478/
+- Boats and terraces on a canal in Utrecht. Photo: Illio Gusto, https://www.pexels.com/photo/18581258/
+- The Mauritshuis and the skyline of The Hague. Photo: Lajos Kristóf Kántor, https://www.pexels.com/photo/40038212/
+- A canal with old houses in Delft. Photo: Jan van der Wolf, https://www.pexels.com/photo/15521611/
+- The Erasmus Bridge in Rotterdam. Photo: Ton Liendo, https://www.pexels.com/photo/12897131/
+- Arnhem Centraal station at sunset. Photo: Bart Ros, https://www.pexels.com/photo/11702819/
+- The Waal bridge in Nijmegen. Photo: Samer Daboul, https://www.pexels.com/photo/18616115/
+- Boats in the old harbour of Breda. Photo: Striped Photos, https://www.pexels.com/photo/1076823/
+- The glass Blob building in Eindhoven. Photo: Jan van der Wolf, https://www.pexels.com/photo/38725813/
+- Houses along the Maas in Maastricht. Photo: Studio IDEA HD, https://www.pexels.com/photo/22626947/
 
-Eight cuts of 1.25 seconds in natural colour, each with a slow push-in. The story runs from the city waking up, through its streets, to the key in the door and the home behind it. The poster is the first frame.
-
-| Clip | Creator | Source |
-| --- | --- | --- |
-| Charming Canal and Street in Amsterdam (two cuts) | Jwan Joja | https://www.pexels.com/video/charming-canal-and-street-in-amsterdam-38413800/ |
-| Cyclists on Amsterdam Street Near Windmill | Bráulio jardim | https://www.pexels.com/video/cyclists-on-amsterdam-street-near-windmill-37083543/ |
-| Hyperlapse of Traffic on a Busy Intersection in Amsterdam (still only) | Mikhail Fesenko | https://www.pexels.com/video/hyperlapse-of-traffic-on-a-busy-intersection-in-amsterdam-12540108/ |
-| A woman walking down a narrow street in amsterdam | Ali Alcántara | https://www.pexels.com/video/a-woman-walking-down-a-narrow-street-in-amsterdam-19329211/ |
-| A Person Sticking a Key in a Doorknob | RDNE Stock project | https://www.pexels.com/video/a-person-sticking-a-key-in-a-doorknob-8292925/ |
-| Person Holding Keys | SHVETS production | https://www.pexels.com/video/person-holding-keys-7986204/ |
-| Cozy Kitchen at Sunrise with Window View | Waqas ilyas | https://www.pexels.com/video/cozy-kitchen-at-sunrise-with-window-view-38756590/ |
-| A living room with a fireplace and a large window | Алан Албегов | https://www.pexels.com/video/a-living-room-with-a-fireplace-and-a-large-window-20707771/ |
-
-The `still-*` photos are single frames from these same clips (windmill, street, door, keys, kitchen, living room, street corner).
-
-## Night band (`houses.webm`, `houses.mp4`, `houses-poster*.webp`)
-
-| Files | Title | Creator | Source |
-| --- | --- | --- | --- |
-| `houses.*` | Amsterdam Canal Houses at Night (video) | Anh Nguyen | https://www.pexels.com/video/amsterdam-canal-houses-at-night-40319720/ |
-
-The clip is stabilised (two-pass vidstab), slowed to about 0.65×, and looped with a 1.2 s crossfade.
-
-## Stills
-
-| Files | Title | Creator | Source |
-| --- | --- | --- | --- |
-| `persona-expat-*` | Close-up of Rusty Keys in Door Lock | Silvio Fotografias | https://www.pexels.com/photo/close-up-of-rusty-keys-in-door-lock-34992176/ |
-| `persona-student-*` | Charming Amsterdam Canal at Night with Bicycle | Emre Gencer | https://www.pexels.com/photo/charming-amsterdam-canal-at-night-with-bicycle-36325229/ |
-| `persona-professional-*` | Illuminated Window in a Gray Neoclassical Residential Building at Dusk | Margarita | https://www.pexels.com/photo/illuminated-window-in-a-gray-neoclassical-residential-building-at-dusk-19797776/ |
-| `band-canal-*` | Tenements by Canal in Amsterdam | Ahmet Yüksek | https://www.pexels.com/photo/tenements-by-canal-in-amsterdam-17396637/ |
-| `story-day-*` | Old Amsterdam city houses on canal | Adrien Olichon | https://www.pexels.com/photo/old-amsterdam-city-houses-on-canal-4237160/ |
-| `story-dusk-*` | Scenic Evening View of Canal in Amsterdam | bart graddes | https://www.pexels.com/photo/scenic-evening-view-of-canal-in-amsterdam-34629970/ |
-| `story-night-*` | Canal Between Buildings during Twilight | Sven Förter | https://www.pexels.com/photo/canal-between-buildings-during-twilight-6743735/ |
-| `finale-stair-*` | Window at the End of a Staircase Behind the Hall | Ahmet Cantürk | https://www.pexels.com/photo/window-at-the-end-of-a-staircase-behind-the-hall-11084003/ |
-| `bridge-bike-*` | Bike on Bridge over Canal in Amsterdam, Netherlands | Ahmet Yüksek | https://www.pexels.com/photo/bike-on-bridge-over-canal-in-amsterdam-netherlands-17387591/ |
-
-## Other
-
-- Netherlands map: provinces from [Natural Earth](https://www.naturalearthdata.com/) (public domain), simplified.
-- Text fonts: Inter Tight, SIL Open Font License 1.1, self-hosted and subset.
-
-## Replacing a file
-
-Keep the file name and sizes (1600 and 800 px wide, AVIF and WebP for photos) and update this list.
+Map: provinces from Natural Earth (public domain). Font: Inter Tight, SIL Open Font License 1.1.

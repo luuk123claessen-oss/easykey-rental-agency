@@ -2,20 +2,13 @@
 'use strict';
 var $=function(s,r){return (r||document).querySelector(s)},$$=function(s,r){return [].slice.call((r||document).querySelectorAll(s))};
 var nl=document.documentElement.lang==='nl',L=function(en,d){return nl?d:en};
-/* hero film: only when motion and data allow it */
-var v=$('#hero-video'),c=navigator.connection||{};
-if(v){if(matchMedia('(prefers-reduced-motion: reduce)').matches||c.saveData||/2g/.test(c.effectiveType||''))v.remove();else{
- v.muted=true;v.src=innerHeight>innerWidth?'/assets/media/hero-4-9x16.mp4':(v.canPlayType('video/webm; codecs="vp9"')?'/assets/media/hero-4.webm':'/assets/media/hero-4.mp4');
- var b=$('.pause');v.addEventListener('playing',function(){v.classList.add('on');b.hidden=false},{once:true});
- b.addEventListener('click',function(){var p=v.paused;if(p)v.play();else v.pause();b.setAttribute('aria-pressed',String(!p));b.textContent=p?b.dataset.pause:b.dataset.play});
- var pr=v.play();if(pr&&pr.catch)pr.catch(function(){})}}
 /* mobile menu closes after a choice */
 var m=$('.mob');if(m){m.addEventListener('click',function(e){if(e.target.closest('a'))m.open=false});document.addEventListener('keydown',function(e){if(e.key==='Escape')m.open=false});document.addEventListener('click',function(e){if(!e.target.closest('.mob'))m.open=false})}
 /* city list and map light up together */
 $$('[data-city]').forEach(function(a){['mouseenter','focus','mouseleave','blur'].forEach(function(t){a.addEventListener(t,function(){var on=t==='mouseenter'||t==='focus';$$('[data-city="'+a.dataset.city+'"]').forEach(function(x){x.classList.toggle('hot',on)})})})});
 var cl=$('#city-lead');if(cl)$$('[data-lead]').forEach(function(a){['mouseenter','focus'].forEach(function(t){a.addEventListener(t,function(){cl.textContent=a.dataset.lead})});['mouseleave','blur'].forEach(function(t){a.addEventListener(t,function(){cl.textContent=cl.dataset.base})})});
 /* story: the picture follows the step in view */
-var fr=$$('.frame picture');if(fr.length&&window.IntersectionObserver){var so=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){var i=$$('.story-t li').indexOf(x.target);fr.forEach(function(f,k){f.classList.toggle('on',k===i)})}})},{rootMargin:'-45% 0px -45% 0px'});$$('.story-t li').forEach(function(x){so.observe(x)})}
+var fr=$$('.frame img');if(fr.length&&window.IntersectionObserver){var so=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){var i=$$('.story-t ol>li').indexOf(x.target);fr.forEach(function(f,k){f.classList.toggle('on',k===i)})}})},{rootMargin:'-45% 0px -45% 0px'});$$('.story-t ol>li').forEach(function(x){so.observe(x)})}
 /* forms */
 var ERR={email:L('Check your email address.','Controleer je e-mailadres.'),radio:L('Choose an option.','Kies een optie.'),regio:L('Tell us which city or region.','Vul een stad of regio in.'),budget:L('Tell us your budget, a rough figure is fine.','Vul je budget in, ongeveer is genoeg.'),naam:L('Enter your name.','Vul je naam in.'),consent:L('Tick the box so we may contact you.','Vink het vakje aan, dan mogen we contact opnemen.'),send:L('Your request was not sent. Check your connection and try again.','Je aanvraag is niet verstuurd. Controleer je verbinding en probeer het opnieuw.')};
 $$('.form').forEach(function(f){

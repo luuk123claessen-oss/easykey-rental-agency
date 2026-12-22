@@ -384,8 +384,14 @@ export default {
     const [, id, w, h] = m.map(Number);
     if ((req.method !== 'GET' && req.method !== 'HEAD') || !IDS.has(id) || w > 2400 || h > 2900) return new Response('Not found', { status: 404 });
     const src = `https://images.pexels.com/photos/${id}/pexels-photo-${id}.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=${w}&h=${h}&fm=webp`;
-    const r = await fetch(src, { cf: { cacheEverything: true, cacheTtl: 31536000 } });
-    if (!r.ok) return new Response('Photo unavailable', { status: 502, headers: { 'Cache-Control': 'no-store' } });
+    let r;
+    for (let i = 0; i < 4; i++) {
+      if (i) await new Promise((ok) => setTimeout(ok, 250 * i));
+      // Only good answers are cached, so one failed resize never sticks.
+      r = await fetch(src, { cf: { cacheEverything: true, cacheTtlByStatus: { '200-299': 31536000, '300-599': -1 } } }).catch(() => null);
+      if (r && r.ok) break;
+    }
+    if (!r || !r.ok) return new Response('Photo unavailable: ' + (r ? r.status : 'network'), { status: 502, headers: { 'Cache-Control': 'no-store' } });
     return new Response(r.body, { headers: { 'Content-Type': r.headers.get('Content-Type') || 'image/webp', 'Cache-Control': 'public, max-age=31536000, immutable', 'X-Content-Type-Options': 'nosniff' } });
   }
 };

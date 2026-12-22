@@ -5,7 +5,7 @@ import os, json, re, html, datetime
 from photos import PHOTOS
 from cities import CITIES
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.abspath(os.path.join(HERE, '..', '..'))
-SITE = 'https://propertydirect.nl'; V = '24'; UPDATED = '2026-12-22'; KVK = '42214689'
+SITE = 'https://propertydirect.nl'; V = '25'; UPDATED = '2026-12-22'; KVK = '42214689'
 PROV = open(os.path.join(HERE, 'provinces.svg.txt')).read()
 e = html.escape
 MARK = '<svg class="mark" viewBox="0 0 158 120" width="{w}" height="{h}" aria-hidden="true" focusable="false"><path class="mp" d="M16 108 V14 H48 A22 22 0 0 1 48 58 H16"/><path class="md" d="M86 108 V14 H96 A47 47 0 0 1 96 108 Z"/></svg>'

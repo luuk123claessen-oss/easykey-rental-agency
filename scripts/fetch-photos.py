@@ -40,6 +40,6 @@ def get(n):
     print('missing', n); return False
 if any(int(n.split('-')[0]) in COMMONS and not os.path.exists('img/' + n) for n in want):
     try: import PIL
-    except ImportError: subprocess.run([sys.executable, '-m', 'pip', 'install', '-q', '--break-system-packages', 'pillow'], check=True)
+    except ImportError: subprocess.run([sys.executable, '-m', 'pip', 'install', '-q', '--break-system-packages', 'pillow'], check=True); import site, importlib; site.addsitedir(site.getusersitepackages()); importlib.invalidate_caches()
 with ThreadPoolExecutor(8) as ex: ok = sum(ex.map(get, want))
 print(f'{ok} of {len(want)} photos ready, {sum(os.path.getsize("img/" + f) for f in os.listdir("img")) / 1e6:.0f} MB')

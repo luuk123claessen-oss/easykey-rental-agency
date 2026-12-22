@@ -41,7 +41,7 @@ def _c(file, lic, **k): return dict(file=file, lic=lic, **k)
 PHOTOS.update({
  'c-maastricht': (900001, 'Waltie', 'The river Maas and the old town of Maastricht', 'De Maas en de oude stad van Maastricht', _c('Sint-Servaasbrug Maastricht Maas.jpg', 'CC BY-SA 4.0', fx=.9, fy=.45)),
  'c-s-hertogenbosch': (900002, 'Zairon', 'Historic boats and houses along the harbour of ’s-Hertogenbosch', 'Historische boten en huizen langs de haven van ’s-Hertogenbosch', _c("'s-Hertogenbosch Binnendieze 01.jpg", 'CC BY-SA 4.0')),
- 'c-breda': (900003, 'Velvet', 'The Spanjaardsgat, the old water gate of Breda', 'Het Spanjaardsgat, de oude waterpoort van Breda', _c('Breda Spanjaardsgat spinola.jpg', 'CC BY-SA 4.0', fx=.35)),
+ 'c-breda': (900003, 'Velvet', 'The Spanjaardsgat, the old water gate of Breda', 'Het Spanjaardsgat, de oude waterpoort van Breda', _c('Breda Spanjaardsgat spinola.jpg', 'CC BY-SA 4.0', fx=0)),
  'c-tilburg': (900004, 'Gijs Franken', 'The skyline of Tilburg on a clear day', 'De skyline van Tilburg op een heldere dag', _c('Skyline of Tilburg.jpg', 'CC BY-SA 4.0', fx=.35)),
  'c-enschede': (900005, 'Kleuske', 'The towers of Enschede above the rooftops', 'De torens van Enschede boven de daken', _c('Enschede, binnenstad.jpg', 'CC BY-SA 3.0', fx=.62)),
 })

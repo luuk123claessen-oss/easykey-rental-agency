@@ -1,27 +1,43 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url>
-    <loc>https://propertydirect.nl/</loc>
-  </url>
-  <url>
-    <loc>https://propertydirect.nl/privacy.html</loc>
-  </url>
-  <url>
-    <loc>https://propertydirect.nl/terms.html</loc>
-  </url>
-  <url>
-    <loc>https://propertydirect.nl/mandate.html</loc>
-  </url>
-  <url>
-    <loc>https://propertydirect.nl/guides/</loc>
-  </url>
-  <url>
-    <loc>https://propertydirect.nl/guides/first-week.html</loc>
-  </url>
-  <url>
-    <loc>https://propertydirect.nl/guides/rental-contract.html</loc>
-  </url>
-  <url>
-    <loc>https://propertydirect.nl/guides/rental-scams.html</loc>
-  </url>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+<url><loc>https://propertydirect.nl/</loc><lastmod>2026-12-22</lastmod><xhtml:link rel="alternate" hreflang="en" href="https://propertydirect.nl/"/><xhtml:link rel="alternate" hreflang="nl" href="https://propertydirect.nl/nl/"/></url>
+<url><loc>https://propertydirect.nl/nl/</loc><lastmod>2026-12-22</lastmod><xhtml:link rel="alternate" hreflang="en" href="https://propertydirect.nl/"/><xhtml:link rel="alternate" hreflang="nl" href="https://propertydirect.nl/nl/"/></url>
+<url><loc>https://propertydirect.nl/buying-and-selling</loc><lastmod>2026-12-22</lastmod><xhtml:link rel="alternate" hreflang="en" href="https://propertydirect.nl/buying-and-selling"/><xhtml:link rel="alternate" hreflang="nl" href="https://propertydirect.nl/nl/kopen-en-verkopen"/></url>
+<url><loc>https://propertydirect.nl/nl/kopen-en-verkopen</loc><lastmod>2026-12-22</lastmod><xhtml:link rel="alternate" hreflang="en" href="https://propertydirect.nl/buying-and-selling"/><xhtml:link rel="alternate" hreflang="nl" href="https://propertydirect.nl/nl/kopen-en-verkopen"/></url>
+<url><loc>https://propertydirect.nl/rent/</loc><lastmod>2026-12-22</lastmod><xhtml:link rel="alternate" hreflang="en" href="https://propertydirect.nl/rent/"/><xhtml:link rel="alternate" hreflang="nl" href="https://propertydirect.nl/nl/huren/"/></url>
+<url><loc>https://propertydirect.nl/nl/huren/</loc><lastmod>2026-12-22</lastmod><xhtml:link rel="alternate" hreflang="en" href="https://propertydirect.nl/rent/"/><xhtml:link rel="alternate" hreflang="nl" href="https://propertydirect.nl/nl/huren/"/></url>
+<url><loc>https://propertydirect.nl/guides/</loc><lastmod>2026-12-22</lastmod><xhtml:link rel="alternate" hreflang="en" href="https://propertydirect.nl/guides/"/><xhtml:link rel="alternate" hreflang="nl" href="https://propertydirect.nl/nl/gidsen/"/></url>
+<url><loc>https://propertydirect.nl/nl/gidsen/</loc><lastmod>2026-12-22</lastmod><xhtml:link rel="alternate" hreflang="en" href="https://propertydirect.nl/guides/"/><xhtml:link rel="alternate" hreflang="nl" href="https://propertydirect.nl/nl/gidsen/"/></url>
+<url><loc>https://propertydirect.nl/guides/first-week</loc><lastmod>2026-12-22</lastmod><xhtml:link rel="alternate" hreflang="en" href="https://propertydirect.nl/guides/first-week"/><xhtml:link rel="alternate" hreflang="nl" href="https://propertydirect.nl/nl/gidsen/eerste-week"/></url>
+<url><loc>https://propertydirect.nl/nl/gidsen/eerste-week</loc><lastmod>2026-12-22</lastmod><xhtml:link rel="alternate" hreflang="en" href="https://propertydirect.nl/guides/first-week"/><xhtml:link rel="alternate" hreflang="nl" href="https://propertydirect.nl/nl/gidsen/eerste-week"/></url>
+<url><loc>https://propertydirect.nl/guides/rental-contract</loc><lastmod>2026-12-22</lastmod><xhtml:link rel="alternate" hreflang="en" href="https://propertydirect.nl/guides/rental-contract"/><xhtml:link rel="alternate" hreflang="nl" href="https://propertydirect.nl/nl/gidsen/huurcontract"/></url>
+<url><loc>https://propertydirect.nl/nl/gidsen/huurcontract</loc><lastmod>2026-12-22</lastmod><xhtml:link rel="alternate" hreflang="en" href="https://propertydirect.nl/guides/rental-contract"/><xhtml:link rel="alternate" hreflang="nl" href="https://propertydirect.nl/nl/gidsen/huurcontract"/></url>
+<url><loc>https://propertydirect.nl/guides/rental-scams</loc><lastmod>2026-12-22</lastmod><xhtml:link rel="alternate" hreflang="en" href="https://propertydirect.nl/guides/rental-scams"/><xhtml:link rel="alternate" hreflang="nl" href="https://propertydirect.nl/nl/gidsen/huurfraude"/></url>
+<url><loc>https://propertydirect.nl/nl/gidsen/huurfraude</loc><lastmod>2026-12-22</lastmod><xhtml:link rel="alternate" hreflang="en" href="https://propertydirect.nl/guides/rental-scams"/><xhtml:link rel="alternate" hreflang="nl" href="https://propertydirect.nl/nl/gidsen/huurfraude"/></url>
+<url><loc>https://propertydirect.nl/terms</loc><lastmod>2026-12-22</lastmod><xhtml:link rel="alternate" hreflang="en" href="https://propertydirect.nl/terms"/><xhtml:link rel="alternate" hreflang="nl" href="https://propertydirect.nl/nl/voorwaarden"/></url>
+<url><loc>https://propertydirect.nl/nl/voorwaarden</loc><lastmod>2026-12-22</lastmod><xhtml:link rel="alternate" hreflang="en" href="https://propertydirect.nl/terms"/><xhtml:link rel="alternate" hreflang="nl" href="https://propertydirect.nl/nl/voorwaarden"/></url>
+<url><loc>https://propertydirect.nl/privacy</loc><lastmod>2026-12-22</lastmod><xhtml:link rel="alternate" hreflang="en" href="https://propertydirect.nl/privacy"/><xhtml:link rel="alternate" hreflang="nl" href="https://propertydirect.nl/nl/privacy"/></url>
+<url><loc>https://propertydirect.nl/nl/privacy</loc><lastmod>2026-12-22</lastmod><xhtml:link rel="alternate" hreflang="en" href="https://propertydirect.nl/privacy"/><xhtml:link rel="alternate" hreflang="nl" href="https://propertydirect.nl/nl/privacy"/></url>
+<url><loc>https://propertydirect.nl/mandate</loc><lastmod>2026-12-22</lastmod><xhtml:link rel="alternate" hreflang="en" href="https://propertydirect.nl/mandate"/><xhtml:link rel="alternate" hreflang="nl" href="https://propertydirect.nl/nl/opdracht"/></url>
+<url><loc>https://propertydirect.nl/nl/opdracht</loc><lastmod>2026-12-22</lastmod><xhtml:link rel="alternate" hreflang="en" href="https://propertydirect.nl/mandate"/><xhtml:link rel="alternate" hreflang="nl" href="https://propertydirect.nl/nl/opdracht"/></url>
+<url><loc>https://propertydirect.nl/rent/amsterdam</loc><lastmod>2026-12-22</lastmod><xhtml:link rel="alternate" hreflang="en" href="https://propertydirect.nl/rent/amsterdam"/><xhtml:link rel="alternate" hreflang="nl" href="https://propertydirect.nl/nl/huren/amsterdam"/></url>
+<url><loc>https://propertydirect.nl/nl/huren/amsterdam</loc><lastmod>2026-12-22</lastmod><xhtml:link rel="alternate" hreflang="en" href="https://propertydirect.nl/rent/amsterdam"/><xhtml:link rel="alternate" hreflang="nl" href="https://propertydirect.nl/nl/huren/amsterdam"/></url>
+<url><loc>https://propertydirect.nl/rent/rotterdam</loc><lastmod>2026-12-22</lastmod><xhtml:link rel="alternate" hreflang="en" href="https://propertydirect.nl/rent/rotterdam"/><xhtml:link rel="alternate" hreflang="nl" href="https://propertydirect.nl/nl/huren/rotterdam"/></url>
+<url><loc>https://propertydirect.nl/nl/huren/rotterdam</loc><lastmod>2026-12-22</lastmod><xhtml:link rel="alternate" hreflang="en" href="https://propertydirect.nl/rent/rotterdam"/><xhtml:link rel="alternate" hreflang="nl" href="https://propertydirect.nl/nl/huren/rotterdam"/></url>
+<url><loc>https://propertydirect.nl/rent/the-hague</loc><lastmod>2026-12-22</lastmod><xhtml:link rel="alternate" hreflang="en" href="https://propertydirect.nl/rent/the-hague"/><xhtml:link rel="alternate" hreflang="nl" href="https://propertydirect.nl/nl/huren/den-haag"/></url>
+<url><loc>https://propertydirect.nl/nl/huren/den-haag</loc><lastmod>2026-12-22</lastmod><xhtml:link rel="alternate" hreflang="en" href="https://propertydirect.nl/rent/the-hague"/><xhtml:link rel="alternate" hreflang="nl" href="https://propertydirect.nl/nl/huren/den-haag"/></url>
+<url><loc>https://propertydirect.nl/rent/utrecht</loc><lastmod>2026-12-22</lastmod><xhtml:link rel="alternate" hreflang="en" href="https://propertydirect.nl/rent/utrecht"/><xhtml:link rel="alternate" hreflang="nl" href="https://propertydirect.nl/nl/huren/utrecht"/></url>
+<url><loc>https://propertydirect.nl/nl/huren/utrecht</loc><lastmod>2026-12-22</lastmod><xhtml:link rel="alternate" hreflang="en" href="https://propertydirect.nl/rent/utrecht"/><xhtml:link rel="alternate" hreflang="nl" href="https://propertydirect.nl/nl/huren/utrecht"/></url>
+<url><loc>https://propertydirect.nl/rent/eindhoven</loc><lastmod>2026-12-22</lastmod><xhtml:link rel="alternate" hreflang="en" href="https://propertydirect.nl/rent/eindhoven"/><xhtml:link rel="alternate" hreflang="nl" href="https://propertydirect.nl/nl/huren/eindhoven"/></url>
+<url><loc>https://propertydirect.nl/nl/huren/eindhoven</loc><lastmod>2026-12-22</lastmod><xhtml:link rel="alternate" hreflang="en" href="https://propertydirect.nl/rent/eindhoven"/><xhtml:link rel="alternate" hreflang="nl" href="https://propertydirect.nl/nl/huren/eindhoven"/></url>
+<url><loc>https://propertydirect.nl/rent/groningen</loc><lastmod>2026-12-22</lastmod><xhtml:link rel="alternate" hreflang="en" href="https://propertydirect.nl/rent/groningen"/><xhtml:link rel="alternate" hreflang="nl" href="https://propertydirect.nl/nl/huren/groningen"/></url>
+<url><loc>https://propertydirect.nl/nl/huren/groningen</loc><lastmod>2026-12-22</lastmod><xhtml:link rel="alternate" hreflang="en" href="https://propertydirect.nl/rent/groningen"/><xhtml:link rel="alternate" hreflang="nl" href="https://propertydirect.nl/nl/huren/groningen"/></url>
+<url><loc>https://propertydirect.nl/rent/haarlem</loc><lastmod>2026-12-22</lastmod><xhtml:link rel="alternate" hreflang="en" href="https://propertydirect.nl/rent/haarlem"/><xhtml:link rel="alternate" hreflang="nl" href="https://propertydirect.nl/nl/huren/haarlem"/></url>
+<url><loc>https://propertydirect.nl/nl/huren/haarlem</loc><lastmod>2026-12-22</lastmod><xhtml:link rel="alternate" hreflang="en" href="https://propertydirect.nl/rent/haarlem"/><xhtml:link rel="alternate" hreflang="nl" href="https://propertydirect.nl/nl/huren/haarlem"/></url>
+<url><loc>https://propertydirect.nl/rent/nijmegen</loc><lastmod>2026-12-22</lastmod><xhtml:link rel="alternate" hreflang="en" href="https://propertydirect.nl/rent/nijmegen"/><xhtml:link rel="alternate" hreflang="nl" href="https://propertydirect.nl/nl/huren/nijmegen"/></url>
+<url><loc>https://propertydirect.nl/nl/huren/nijmegen</loc><lastmod>2026-12-22</lastmod><xhtml:link rel="alternate" hreflang="en" href="https://propertydirect.nl/rent/nijmegen"/><xhtml:link rel="alternate" hreflang="nl" href="https://propertydirect.nl/nl/huren/nijmegen"/></url>
+<url><loc>https://propertydirect.nl/rent/tilburg</loc><lastmod>2026-12-22</lastmod><xhtml:link rel="alternate" hreflang="en" href="https://propertydirect.nl/rent/tilburg"/><xhtml:link rel="alternate" hreflang="nl" href="https://propertydirect.nl/nl/huren/tilburg"/></url>
+<url><loc>https://propertydirect.nl/nl/huren/tilburg</loc><lastmod>2026-12-22</lastmod><xhtml:link rel="alternate" hreflang="en" href="https://propertydirect.nl/rent/tilburg"/><xhtml:link rel="alternate" hreflang="nl" href="https://propertydirect.nl/nl/huren/tilburg"/></url>
+<url><loc>https://propertydirect.nl/rent/maastricht</loc><lastmod>2026-12-22</lastmod><xhtml:link rel="alternate" hreflang="en" href="https://propertydirect.nl/rent/maastricht"/><xhtml:link rel="alternate" hreflang="nl" href="https://propertydirect.nl/nl/huren/maastricht"/></url>
+<url><loc>https://propertydirect.nl/nl/huren/maastricht</loc><lastmod>2026-12-22</lastmod><xhtml:link rel="alternate" hreflang="en" href="https://propertydirect.nl/rent/maastricht"/><xhtml:link rel="alternate" hreflang="nl" href="https://propertydirect.nl/nl/huren/maastricht"/></url>
 </urlset>

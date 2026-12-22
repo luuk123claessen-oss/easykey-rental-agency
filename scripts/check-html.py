@@ -2,7 +2,7 @@
 """Fails the build when an HTML page has duplicate ids (guards against copy/paste accidents)."""
 import re, sys, glob, collections
 bad = 0
-for f in sorted(glob.glob('*.html') + glob.glob('guides/*.html')):
+for f in sorted(glob.glob('**/*.html', recursive=True)):
     ids = re.findall(r'\bid="([^"]+)"', open(f, encoding='utf-8').read())
     dups = [k for k, v in collections.Counter(ids).items() if v > 1]
     if dups:

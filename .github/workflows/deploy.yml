@@ -18,7 +18,7 @@ jobs:
       - name: Minify CSS and JavaScript
         run: |
           npx --yes esbuild@0.25.9 css/style.css --minify --outfile=css/style.css --allow-overwrite
-          for f in js/config.js js/i18n.js js/home.js js/key3d.js; do
+          for f in js/*.js; do
             npx --yes esbuild@0.25.9 "$f" --minify --outfile="$f" --allow-overwrite
           done
 
@@ -27,3 +27,13 @@ jobs:
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+
+      - name: Tell search engines about the new pages (IndexNow)
+        continue-on-error: true
+        run: |
+          python3 - <<'PY' > /tmp/indexnow.json
+          import re, json
+          urls = re.findall(r'<loc>(.*?)</loc>', open('sitemap.xml').read())
+          print(json.dumps({"host": "propertydirect.nl", "key": "7c1f0d5be2a94c6f8b3e6d2a91f4c0de", "keyLocation": "https://propertydirect.nl/7c1f0d5be2a94c6f8b3e6d2a91f4c0de.txt", "urlList": urls}))
+          PY
+          curl -sS -o /dev/null -w '%{http_code}\n' -H 'Content-Type: application/json; charset=utf-8' --data @/tmp/indexnow.json https://api.indexnow.org/indexnow

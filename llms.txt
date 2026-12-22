@@ -1,0 +1,30 @@
+# Property Direct
+
+> Property agency in the Netherlands. Finds rental homes on behalf of tenants (no cure, no pay) and guides people who buy or sell. Works in English and Dutch, nationwide. KvK 42214689.
+
+## Key facts
+- Rental search fee: 1.5 times the total monthly rent plus 21% VAT, payable when the tenant collects the keys. For mandates signed by 31 January 2027: 1 time the total monthly rent plus 21% VAT.
+- No registration fee. No home found means no fee. Landlords pay nothing.
+- Buying, selling and advice: personal proposal on request.
+
+## Pages
+- [Home](https://propertydirect.nl/) ([Nederlands](https://propertydirect.nl/nl/))
+- [Buy](https://propertydirect.nl/buying-and-selling) ([Nederlands](https://propertydirect.nl/nl/kopen-en-verkopen))
+- [Cities](https://propertydirect.nl/rent/) ([Nederlands](https://propertydirect.nl/nl/huren/))
+- [Guides](https://propertydirect.nl/guides/) ([Nederlands](https://propertydirect.nl/nl/gidsen/))
+- [First week](https://propertydirect.nl/guides/first-week) ([Nederlands](https://propertydirect.nl/nl/gidsen/eerste-week))
+- [Rental contract](https://propertydirect.nl/guides/rental-contract) ([Nederlands](https://propertydirect.nl/nl/gidsen/huurcontract))
+- [Rental scams](https://propertydirect.nl/guides/rental-scams) ([Nederlands](https://propertydirect.nl/nl/gidsen/huurfraude))
+- [Terms](https://propertydirect.nl/terms) ([Nederlands](https://propertydirect.nl/nl/voorwaarden))
+- [Privacy](https://propertydirect.nl/privacy) ([Nederlands](https://propertydirect.nl/nl/privacy))
+- [Mandate](https://propertydirect.nl/mandate) ([Nederlands](https://propertydirect.nl/nl/opdracht))
+- [Renting in amsterdam](https://propertydirect.nl/rent/amsterdam) ([Nederlands](https://propertydirect.nl/nl/huren/amsterdam))
+- [Renting in rotterdam](https://propertydirect.nl/rent/rotterdam) ([Nederlands](https://propertydirect.nl/nl/huren/rotterdam))
+- [Renting in the hague](https://propertydirect.nl/rent/the-hague) ([Nederlands](https://propertydirect.nl/nl/huren/den-haag))
+- [Renting in utrecht](https://propertydirect.nl/rent/utrecht) ([Nederlands](https://propertydirect.nl/nl/huren/utrecht))
+- [Renting in eindhoven](https://propertydirect.nl/rent/eindhoven) ([Nederlands](https://propertydirect.nl/nl/huren/eindhoven))
+- [Renting in groningen](https://propertydirect.nl/rent/groningen) ([Nederlands](https://propertydirect.nl/nl/huren/groningen))
+- [Renting in haarlem](https://propertydirect.nl/rent/haarlem) ([Nederlands](https://propertydirect.nl/nl/huren/haarlem))
+- [Renting in nijmegen](https://propertydirect.nl/rent/nijmegen) ([Nederlands](https://propertydirect.nl/nl/huren/nijmegen))
+- [Renting in tilburg](https://propertydirect.nl/rent/tilburg) ([Nederlands](https://propertydirect.nl/nl/huren/tilburg))
+- [Renting in maastricht](https://propertydirect.nl/rent/maastricht) ([Nederlands](https://propertydirect.nl/nl/huren/maastricht))

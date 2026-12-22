@@ -18,6 +18,8 @@ Ten cuts of 1.25 seconds in natural colour, each with a slow push-in. The story 
 | Cozy Kitchen at Sunrise with Window View | Waqas ilyas | https://www.pexels.com/video/cozy-kitchen-at-sunrise-with-window-view-38756590/ |
 | A living room with a fireplace and a large window | Алан Албегов | https://www.pexels.com/video/a-living-room-with-a-fireplace-and-a-large-window-20707771/ |
 
+The `still-*` photos are single frames from these same clips (windmill, street, door, keys, kitchen, living room, street corner).
+
 ## Night band (`houses.webm`, `houses.mp4`, `houses-poster*.webp`)
 
 | Files | Title | Creator | Source |
